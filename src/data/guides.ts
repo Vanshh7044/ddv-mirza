@@ -33,13 +33,13 @@ export const GUIDES: Guide[] = [
   {
     slug: 'desert-safari-dubai-price',
     title: 'How Much Does a Desert Safari in Dubai Cost? (2026 Price Guide)',
-    description: `Dubai desert safari prices in 2026: shared evening safaris from ${aed(PRICES.eveningStandard)}, safari + quad bike combos from ${aed(PRICES.standardQuad)}, VIP from ${aed(PRICES.eveningVip)}. What is included at each price and how to avoid hidden fees.`,
+    description: `Dubai desert safari prices in 2026: shared evening safaris from ${aed(PRICES.eveningStandard)}, safari + quad bike combos from ${aed(PRICES.standardQuad)}, private cars from ${aed(PRICES.privateShort)}. What is included at each price and how to avoid hidden fees.`,
     category: 'Prices',
     readMinutes: 5,
     published: '2026-10-05',
     updated: '2026-10-05',
     image: '/images/real/land-cruiser-sunset.webp',
-    answer: `A shared evening desert safari in Dubai costs roughly AED 99–150 per person in 2026, including hotel pickup, dune bashing, camel ride, BBQ dinner and live shows. Adding a 30-minute quad bike ride brings it to about AED 199–260, VIP evening safaris cost around AED 299 per person, and a private short tour in your own car is about ${aed(PRICES.privateShort)} per vehicle. Booking directly with an operator is usually cheaper than booking through a resale platform.`,
+    answer: `A shared evening desert safari in Dubai costs roughly AED 99–150 per person in 2026, including hotel pickup, dune bashing, camel ride, BBQ dinner and live shows. Adding a 30-minute quad bike ride brings it to about AED 199–260, and a private short tour in your own car is about ${aed(PRICES.privateShort)} per vehicle. Booking directly with an operator is usually cheaper than booking through a resale platform.`,
     sections: [
       {
         heading: 'Typical desert safari prices in Dubai (2026)',
@@ -52,7 +52,7 @@ export const GUIDES: Guide[] = [
             ['Shared evening safari (BBQ + shows)', 'AED 99–150 / person', `${aed(PRICES.eveningStandard)} / person`],
             ['Premium evening safari', 'AED 139–249 / person', `${aed(PRICES.eveningPremium)} / person`],
             ['Evening safari + 30-min quad', 'AED 199–260 / person', `from ${aed(PRICES.standardQuad)} / person`],
-            ['VIP evening safari', 'AED 349–450 / person', `${aed(PRICES.eveningVip)} / person`],
+            ['Private evening safari', 'AED 600–1,000 / vehicle', `${aed(PRICES.eveningStandardPrivate)} / vehicle`],
             ['Private morning safari (4–5 hrs)', 'AED 550–650 / vehicle', `${aed(PRICES.morning)} / vehicle`],
             ['Private sunrise safari', 'AED 600 / vehicle', `${aed(PRICES.sunrise)} / vehicle`],
             ['Self-drive to camp', 'AED 60–100 / person', `${aed(PRICES.selfDrive)} / person`],
@@ -101,7 +101,7 @@ export const GUIDES: Guide[] = [
         a: 'Not with us. You reserve on WhatsApp and pay the driver on the day of the tour. Cancellation is free up to 24 hours before pickup.',
       },
     ],
-    related: ['evening-standard', 'evening-premium', 'evening-vip'],
+    related: ['evening-standard', 'evening-premium', 'premium-quad'],
   },
   {
     slug: 'best-time-for-desert-safari-dubai',
@@ -297,7 +297,7 @@ export const GUIDES: Guide[] = [
         a: 'Yes. The buffet includes rice, grilled chicken, bread, salads, fruit and vegetarian dishes alongside the BBQ.',
       },
     ],
-    related: ['evening-standard', 'evening-vip'],
+    related: ['evening-standard', 'evening-premium'],
   },
   {
     slug: 'is-dune-bashing-safe',
@@ -597,7 +597,6 @@ export const GUIDES: Guide[] = [
             ['Evening Standard', `${aed(PRICES.eveningStandard)} / person`, 'Everything above'],
             ['Evening Premium', `${aed(PRICES.eveningPremium)} / person`, 'Smaller groups, extended dune bashing, priority seating, live-grill BBQ'],
             ['Premium + 30-min Quad', `${aed(PRICES.premiumQuad)} / person`, 'Evening Premium plus a 30-minute guided quad ride'],
-            ['Evening VIP', `${aed(PRICES.eveningVip)} / person`, 'VIP seating, falcon & Arabic dress photos, longer dune bashing, every show twice'],
           ],
         },
       },
@@ -845,11 +844,11 @@ export const GUIDES: Guide[] = [
         a: `The evening safari. It includes everything: dune bashing, sunset, camel ride, sandboarding, BBQ dinner and shows. Ours starts from ${aed(PRICES.eveningStandard)} per person, or ${aed(PRICES.eveningPremium)} for smaller groups and priority seating.`,
       },
       {
-        q: 'Is the VIP desert safari worth the extra?',
-        a: `If you want more comfort and photos, yes. The Evening VIP at ${aed(PRICES.eveningVip)} per person adds VIP seating, falcon and Arabic dress photos, longer dune bashing and every show twice.`,
+        q: 'Is the Premium desert safari worth the extra?',
+        a: `If you want more comfort and photos, yes. The Evening Premium at ${aed(PRICES.eveningPremium)} per person adds smaller groups, longer dune bashing, priority majlis seating and a live-grill BBQ.`,
       },
     ],
-    related: ['evening-standard', 'evening-premium', 'evening-vip'],
+    related: ['evening-standard', 'evening-premium', 'premium-quad'],
   },
 ];
 

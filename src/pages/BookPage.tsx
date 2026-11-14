@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import { CheckCircle2, MessageCircle, Mail, ShieldCheck, Clock, CreditCard, Info } from 'lucide-react';
 import SEO from '../components/SEO';
 import PageHero from '../components/PageHero';
-import { SAFARI_PACKAGES, getWhatsAppLink, aed, UNIT_LABEL, type SafariPackage } from '../data/safariPackages';
+import { SAFARI_PACKAGES, RETIRED_IDS, getWhatsAppLink, aed, UNIT_LABEL, type SafariPackage } from '../data/safariPackages';
 import { DESERT_ADDONS } from '../data/addons';
 import { getBreadcrumbSchema } from '../data/schemaData';
 import { trackBookingFormSubmit, trackEmailClick, tagAdRef } from '../utils/analytics';
@@ -213,7 +213,7 @@ export default function BookPage() {
                     <select id="b-tour" required value={f.tour} onChange={on('tour')} className={field}>
                       {GROUPS.map((g) => (
                         <optgroup key={g.label} label={g.label}>
-                          {SAFARI_PACKAGES.filter((p) => g.cats.includes(p.category)).map((p) => (
+                          {SAFARI_PACKAGES.filter((p) => g.cats.includes(p.category) && !RETIRED_IDS.includes(p.id)).map((p) => (
                             <option key={p.id} value={p.id}>
                               {p.title} — {aed(p.price)} {UNIT_LABEL[p.priceUnit]}
                             </option>

@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Crown, MessageCircle, ArrowRight, Moon } from 'lucide-react';
+import { Crown, MessageCircle, ArrowRight, Moon, Car } from 'lucide-react';
 import { SAFARI_PACKAGES, getWhatsAppLink, aed } from '../../data/safariPackages';
 import { trackWhatsAppClick } from '../../utils/analytics';
 import PackageImage from '../PackageImage';
@@ -26,6 +26,16 @@ const VARIANTS = {
     subtitle: 'Sunset, dinner, a night under the stars and sunrise with breakfast, in your own private car.',
     bg: 'bg-[#1E293B]',
     grid: 'grid-cols-1 max-w-xl mx-auto',
+  },
+  selfdrive: {
+    id: 'self-drive-packages',
+    ids: ['self-drive-standard', 'self-drive-premium'],
+    Icon: Car,
+    eyebrow: 'Self-drive safari',
+    title: 'Drive Yourself to Our Camp',
+    subtitle: 'Bring your own car and join the evening at our desert camp. No hotel pickup.',
+    bg: 'bg-[#1E293B]',
+    grid: 'grid-cols-1 sm:grid-cols-2 max-w-4xl mx-auto',
   },
 };
 

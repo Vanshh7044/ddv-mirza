@@ -15,19 +15,19 @@ import {
   X
 } from 'lucide-react';
 import { trackBookingFormSubmit, tagAdRef } from '../utils/analytics';
-import { SAFARI_PACKAGES, PRICES, FROM_PRICE, aed, UNIT_LABEL, getWhatsAppLink } from '../data/safariPackages';
+import { SAFARI_PACKAGES, RETIRED_IDS, PRICES, FROM_PRICE, aed, UNIT_LABEL, getWhatsAppLink } from '../data/safariPackages';
 
 import { smoothScrollTo } from '../hooks/useSmoothScroll';
 const optionLabel = (p: (typeof SAFARI_PACKAGES)[number]) =>
   `${p.title} (${aed(p.price)}${UNIT_LABEL[p.priceUnit].replace(' ', '')})`;
 
-const adventureOptions = SAFARI_PACKAGES.filter((p) => p.id !== 'marina-yacht').map(optionLabel);
+const adventureOptions = SAFARI_PACKAGES.filter((p) => p.id !== 'marina-yacht' && !RETIRED_IDS.includes(p.id)).map(optionLabel);
 const quickPicks = [
   { label: `🔥 Evening Standard (${aed(PRICES.eveningStandard)})`, id: 'evening-standard' },
   { label: `🚙 Private Short Safari (${aed(PRICES.privateShort)})`, id: 'private-short-safari' },
   { label: `⭐ Evening Premium (${aed(PRICES.eveningPremium)})`, id: 'evening-premium' },
   { label: `🏍️ Premium + Quad (${aed(PRICES.premiumQuad)})`, id: 'premium-quad' },
-  { label: `👑 VIP Majlis (${aed(PRICES.eveningVip)})`, id: 'evening-vip' },
+  { label: `👑 VIP Private Dinner (${aed(PRICES.eveningVip)})`, id: 'evening-vip' },
   { label: `🏙️ Dubai City Tour (${aed(PRICES.dubaiCityTour)})`, id: 'dubai-city-tour' },
 ].map((q) => ({ label: q.label, value: optionLabel(SAFARI_PACKAGES.find((p) => p.id === q.id)!) }));
 

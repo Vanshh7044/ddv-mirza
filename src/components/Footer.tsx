@@ -35,7 +35,7 @@ const SEO_KEYWORD_GROUPS = [
       { label: 'VIP Desert Safari Dubai', to: '/vip-traditional-arabic' },
       { label: 'Air-Conditioned VIP Majlis', to: '/vip-traditional-arabic' },
       { label: '100% Private Isolated Camp', to: '/private-desert-setup' },
-      { label: 'Private 4×4 Land Cruiser', to: '/evening-safari/vip' },
+      { label: 'Private 4×4 Land Cruiser', to: '/private-desert-safari-dubai' },
       { label: 'Romantic Stargazing Setup', to: '/private-desert-setup' },
       { label: 'Corporate Group Desert Safaris', to: '/contact' },
       { label: 'Gourmet Table Service Feast', to: '/vip-traditional-arabic' },
@@ -90,12 +90,12 @@ export default function Footer() {
               <Link to="/evening-safari/standard" className="hover:text-[#C2410C] transition-colors inline-block py-1">Evening Standard ({aed(PRICES.eveningStandard)})</Link>
               <Link to="/evening-safari/premium" className="hover:text-[#C2410C] transition-colors inline-block py-1">Evening Premium ({aed(PRICES.eveningPremium)})</Link>
               <Link to="/evening-safari/premium-quad" className="hover:text-[#C2410C] transition-colors inline-block py-1">Premium + 30-min Quad ({aed(PRICES.premiumQuad)})</Link>
+              <Link to="/evening-safari/vip" className="hover:text-[#C2410C] transition-colors inline-block py-1">VIP Private Dinner ({aed(PRICES.eveningVip)})</Link>
               <Link to="/evening-safari/standard-private-car" className="hover:text-[#C2410C] transition-colors inline-block py-1">Standard Private Evening Safari ({aed(PRICES.eveningStandardPrivate)})</Link>
               <Link to="/evening-safari/premium-private-car" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Premium Pickup Safari ({aed(PRICES.eveningPremiumPrivate)})</Link>
               <Link to="/evening-safari/standard-private-buggy" className="hover:text-[#C2410C] transition-colors inline-block py-1">Exclusive Private + 30-min Buggy ({aed(PRICES.standardPrivateBuggy)})</Link>
               <Link to="/evening-safari/premier-private-buggy" className="hover:text-[#C2410C] transition-colors inline-block py-1">Luxury Private Safari + Buggy ({aed(PRICES.premierBuggy)})</Link>
               <Link to="/evening-safari/premium-vip-safari" className="hover:text-[#C2410C] transition-colors inline-block py-1">Premium VIP + Can-Am Buggy ({aed(PRICES.canAmBuggy)})</Link>
-              <Link to="/evening-safari/vip" className="hover:text-[#C2410C] transition-colors inline-block py-1">Evening VIP + Majlis ({aed(PRICES.eveningVip)})</Link>
               <Link to="/evening-safari/private-short-safari" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Short Safari ({aed(PRICES.privateShort)})</Link>
               <Link to="/morning-safari" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Sunrise Safari ({aed(PRICES.sunrise)})</Link>
               <Link to="/self-drive" className="hover:text-[#C2410C] transition-colors inline-block py-1">Self-Drive Safari (from {aed(PRICES.selfDrive)})</Link>
@@ -106,7 +106,6 @@ export default function Footer() {
               <Link to="/tours/dinner-cruise-dubai-marina" className="hover:text-[#C2410C] transition-colors inline-block py-1">Marina Dinner Cruise ({aed(PRICES.dhowCruise)})</Link>
               <Link to="/private-desert-setup" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Desert Camp Setup</Link>
               <Link to="/evening-safari/private-overnight-safari" className="hover:text-[#C2410C] transition-colors inline-block py-1">Luxury Private Overnight ({aed(PRICES.privateOvernightSafari)})</Link>
-              <Link to="/evening-safari/private-overnight-camp" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Overnight Camp ({aed(PRICES.privateOvernight)})</Link>
               <Link to="/evening-safari/lama-private-setup" className="hover:text-[#C2410C] transition-colors inline-block py-1">Lama Private Setup + Gazebo ({aed(PRICES.lamaPrivate)})</Link>
             </div>
           </div>

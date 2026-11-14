@@ -13,7 +13,7 @@ export const FAQS = [
   },
   {
     q: 'What is the difference between Standard, Premium, and VIP?',
-    a: `Standard (${aed(PRICES.eveningStandard)}) includes all core safari activities, dune bashing, BBQ buffet, and live shows. Premium (${aed(PRICES.eveningPremium)}) adds a smaller group size, extended dune bashing, priority majlis seating and a live-grill BBQ. Add a 30-minute quad ride with our Safari + Quad combos (from ${aed(PRICES.standardQuad)}). Evening VIP is ${aed(PRICES.eveningVip)} per person in a shared Land Cruiser, with VIP seating, falcon and Arabic dress photos, extended dune bashing and every show twice. Want the car to yourselves? A private 4×4 for up to 6 is ${aed(PRICES.eveningVipPrivate)} per car.`,
+    a: `Standard (${aed(PRICES.eveningStandard)}) includes all core safari activities, dune bashing, BBQ buffet, and live shows. Premium (${aed(PRICES.eveningPremium)}) adds a smaller group size, extended dune bashing, priority majlis seating and a live-grill BBQ. Add a 30-minute quad ride with our Safari + Quad combos (from ${aed(PRICES.standardQuad)}). Want the car to yourselves? The same evening in a private Land Cruiser is ${aed(PRICES.eveningStandardPrivate)} (Standard) or ${aed(PRICES.eveningPremiumPrivate)} (Premium) per car.`,
   },
   {
     q: 'What time is pickup and drop-off?',

@@ -186,7 +186,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'vip',
     category: 'evening',
     tier: '03',
-    title: 'Evening VIP Safari',
+    title: 'VIP Private Dinner',
     tagline: 'VIP seating, falcon & Arabic dress photos, extended dune bashing and every show twice.',
     price: PRICES.eveningVip,
     originalPrice: 379,
@@ -194,7 +194,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     duration: '7 Hours',
     location: 'Lehbab Red Dunes',
     pickupInfo: 'Pickup 2:30–3:30 PM · Back ~9:45 PM',
-    priceNote: `AED 299 per person in a shared Land Cruiser. Want the car to yourselves? Private 4×4 for up to 6: ${aed(PRICES.eveningVipPrivate)} per car.`,
+    priceNote: 'AED 299 per person.',
     itinerary: [
       { time: '2:30–3:30 PM', title: 'Hotel pickup', desc: 'Land Cruiser pickup (time depends on your area).' },
       { time: '3:45 PM', title: 'Extended dune bashing', desc: 'Longer dune bashing session in the Lehbab red dunes.' },
@@ -221,7 +221,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'BBQ dinner with live grill',
       'Tanoura, belly dance & fire shows (each twice)',
     ],
-    whatsAppText: wa('Evening VIP Safari', PRICES.eveningVip, 'person'),
+    whatsAppText: wa('VIP Private Dinner', PRICES.eveningVip, 'person'),
   },
 
   // ─── SAFARI + QUAD COMBOS ─────────────────────────────────────────────────
@@ -1066,6 +1066,9 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
 ];
 
 export const getPackage = (id: string) => SAFARI_PACKAGES.find((p) => p.id === id)!;
+
+/** Packages no longer sold: kept in the data so old links redirect, but never listed. */
+export const RETIRED_IDS = ['private-overnight-camp'];
 
 export const EVENING_TIERS = SAFARI_PACKAGES.filter((p) => p.detailPath.startsWith('/evening-safari/'));
 export const CITY_TOURS = SAFARI_PACKAGES.filter((p) => p.category === 'city');

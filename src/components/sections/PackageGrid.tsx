@@ -2,7 +2,7 @@ import { Fragment, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { MessageCircle, Sparkles, Sunset, Bike, Sunrise, Building2, LayoutGrid } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
-import { SAFARI_PACKAGES, getWhatsAppLink, SafariPackage, PRICES, aed } from '../../data/safariPackages';
+import { SAFARI_PACKAGES, RETIRED_IDS, getWhatsAppLink, SafariPackage, PRICES, aed } from '../../data/safariPackages';
 import { trackKeywordClick } from '../../utils/analytics';
 import PackageCard from '../PackageCard';
 
@@ -25,13 +25,12 @@ const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
   { id: 'all', label: 'All', icon: LayoutGrid },
 ];
 
-// The operator's package order (13 Nov list): sharing, then private, then self-drive at the very bottom.
-const LADDER = ['evening-standard', 'evening-premium', 'standard-quad', 'premium-quad', 'private-short-safari', 'morning-safari', 'sunrise-safari', 'private-evening-safari', 'standard-private-car', 'premium-private-car', 'standard-private-buggy', 'premier-private-buggy', 'lama-private-setup', 'can-am-buggy', 'private-overnight-safari', 'self-drive-standard', 'self-drive-premium'];
+// The operator's package order: sharing, then private. Self-drive has its own section at the bottom of the homepage packages.
+const LADDER = ['evening-standard', 'evening-premium', 'standard-quad', 'premium-quad', 'evening-vip', 'private-short-safari', 'morning-safari', 'sunrise-safari', 'private-evening-safari', 'standard-private-car', 'premium-private-car', 'standard-private-buggy', 'premier-private-buggy', 'lama-private-setup', 'can-am-buggy', 'private-overnight-safari'];
 // Section headings shown above the first package of each group in the main tab
 const GROUP_START: Record<string, string> = {
   'evening-standard': 'Sharing desert safaris · price per person',
   'private-short-safari': 'Private safaris · one price for your whole car',
-  'self-drive-standard': 'Self-drive · drive your own car to our camp',
 };
 const CRUISES = ['dhow-cruise-marina', 'marina-yacht'];
 // Not shown in the package grid for now; its page still works
@@ -43,7 +42,7 @@ const rank = (p: SafariPackage) => {
 };
 
 const inTab = (p: SafariPackage, tab: Tab) => {
-  if (HIDDEN.includes(p.id)) return false;
+  if (HIDDEN.includes(p.id) || RETIRED_IDS.includes(p.id)) return false;
   if (tab === 'all') return true;
   // Evening tab: the ladder (VIP lives under All)
   if (tab === 'evening') return LADDER.includes(p.id);

@@ -58,6 +58,11 @@
       "source": "/tours/dhow-cruise-dubai-marina",
       "destination": "/tours/dinner-cruise-dubai-marina",
       "permanent": true
+    },
+    {
+      "source": "/evening-safari/private-overnight-camp",
+      "destination": "/evening-safari/private-overnight-safari",
+      "permanent": true
     }
   ]
 }
