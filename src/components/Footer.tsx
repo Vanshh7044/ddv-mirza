@@ -10,6 +10,7 @@ const SEO_KEYWORD_GROUPS = [
       { label: 'Evening Desert Safari Dubai', to: '/evening-desert-safari' },
       { label: 'Red Dune Bashing Safari', to: '/evening-safari/standard' },
       { label: `Budget Desert Safari (${aed(PRICES.eveningStandard)})`, to: '/evening-safari/standard' },
+      { label: 'Private Desert Safari Dubai', to: '/private-desert-safari-dubai' },
       { label: 'Private Morning Safari', to: '/morning-safari' },
       { label: 'Private Sunrise Safari', to: '/morning-safari' },
       { label: `Self-Drive Desert Safari (from ${aed(PRICES.selfDrive)})`, to: '/self-drive' },
@@ -19,8 +20,8 @@ const SEO_KEYWORD_GROUPS = [
   {
     category: 'Desert Adventures',
     items: [
-      { label: 'Quad Biking Dubai (150cc / 250cc)', to: '/evening-safari/premium-quad' },
-      { label: 'Dune Buggy Rental Lehbab', to: '/evening-safari/premium' },
+      { label: 'Quad Bike Dubai', to: '/quad-bike-dubai' },
+      { label: 'Dune Buggy Dubai', to: '/dune-buggy-dubai' },
       { label: 'Sandboarding on High Red Dunes', to: '/morning-safari' },
       { label: 'Sunset Camel Ride & Photos', to: '/evening-desert-safari' },
       { label: 'Live BBQ Buffet & Grill', to: '/evening-safari/standard' },

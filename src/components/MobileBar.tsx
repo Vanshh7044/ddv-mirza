@@ -1,6 +1,7 @@
 import { MessageCircle, Phone, ShieldCheck } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import { getWhatsAppLink, SAFARI_PACKAGES, FROM_PRICE, aed, UNIT_LABEL } from '../data/safariPackages';
+import { getTopicPage } from '../data/topicPages';
 import { trackWhatsAppClick, trackPhoneClick } from '../utils/analytics';
 
 export default function MobileBar() {
@@ -15,10 +16,14 @@ export default function MobileBar() {
     .filter(p => p.detailPath === currentPath)
     .sort((a, b) => a.price - b.price)[0];
 
-  const priceText = aed(currentPkg ? currentPkg.price : FROM_PRICE);
-  const priceUnit = UNIT_LABEL[currentPkg?.priceUnit ?? 'person'];
+  // Topic pages show their own starting price (e.g. buggy safaris from AED 1,250 per car)
+  const topic = currentPkg ? undefined : getTopicPage(currentPath);
+  const priceText = aed(currentPkg ? currentPkg.price : topic ? topic.fromPrice : FROM_PRICE);
+  const priceUnit = topic ? `/ ${topic.fromUnit.replace('per ', '')}` : UNIT_LABEL[currentPkg?.priceUnit ?? 'person'];
   const whatsAppText = currentPkg 
     ? currentPkg.whatsAppText 
+    : topic
+    ? topic.whatsAppText
     : 'Hi! I want to book a Dubai desert safari on WhatsApp. Please share availability.';
 
   return (
