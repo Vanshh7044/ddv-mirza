@@ -11,6 +11,8 @@ export default function MobileBar() {
   const currentPath = location.pathname;
   // Ad landing pages have their own sticky booking button
   if (currentPath.startsWith('/go/')) return null;
+  // Package pages with the "Book this safari" card show its own bar (with the live total)
+  if (currentPath.startsWith('/evening-safari/') || currentPath === '/morning-safari') return null;
   // Some pages host several packages (e.g. morning + sunrise) — show the entry price
   const currentPkg = SAFARI_PACKAGES
     .filter(p => p.detailPath === currentPath)

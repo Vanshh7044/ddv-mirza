@@ -1,232 +1,172 @@
 import { Link, useParams } from 'react-router-dom';
 import SEO from '../components/SEO';
-import PageHero from '../components/PageHero';
-import { Check, Star, Clock, MapPin, ShieldCheck } from 'lucide-react';
-import { EVENING_TIERS, getWhatsAppLink, aed, UNIT_LABEL } from '../data/safariPackages';
+import { Check, ChevronRight, Clock, MapPin, ShieldCheck, Star, Users, X as XIcon } from 'lucide-react';
+import { EVENING_TIERS, aed, UNIT_LABEL, type SafariPackage } from '../data/safariPackages';
 import { getBreadcrumbSchema, getTouristTripSchema, BASE_URL } from '../data/schemaData';
 import NotFoundPage from './NotFoundPage';
 import AddOnsSection from '../components/sections/AddOnsSection';
 import TimingsPickup from '../components/sections/TimingsPickup';
-import QuickBook from '../components/QuickBook';
-import PackageImage from '../components/PackageImage';
-
-import { srcSet, CARD_SIZES } from '../utils/img';
+import BookingCard from '../components/BookingCard';
+import PhotoMosaic from '../components/PhotoMosaic';
 
 const DEFAULT_PHOTOS = [
   { src: '/images/real/buffet.webp', label: 'Dinner at camp' },
   { src: '/images/real/falcon-sunset.webp', label: 'Falconry' },
-  { src: '/images/real/fire-show.webp', label: 'Live Shows' },
+  { src: '/images/real/fire-show.webp', label: 'Live shows' },
+  { src: '/images/real/camel-ride.webp', label: 'Camel ride' },
 ];
+
+const KIND: Record<SafariPackage['category'], string> = {
+  evening: 'Evening safari',
+  combo: 'Safari + ride',
+  short: 'Short tour',
+  selfdrive: 'Self-drive',
+  vip: 'VIP & private',
+  city: 'City tour',
+};
+
+const vehicleLabel = (p: SafariPackage) =>
+  p.priceUnit === 'vehicle' ? 'Private 4×4' : p.priceUnit === 'person' ? 'Shared 4×4' : 'Private';
 
 export default function PackageDetailPage() {
   const { tier } = useParams<{ tier: string }>();
 
-  const selectedPkg = EVENING_TIERS.find((p) => p.slug === tier);
-  if (!selectedPkg) return <NotFoundPage />;
-  const canonicalUrl = `${BASE_URL}/evening-safari/${selectedPkg.slug}`;
+  const pkg = EVENING_TIERS.find((p) => p.slug === tier);
+  if (!pkg) return <NotFoundPage />;
+  const path = `/evening-safari/${pkg.slug}`;
+  const canonicalUrl = `${BASE_URL}${path}`;
   const breadcrumbs = [
     { label: 'Home', to: '/' },
     { label: 'Packages', to: '/desert-safari' },
-    { label: selectedPkg.title },
+    { label: pkg.title },
   ];
+  const photos = [{ src: pkg.image ?? '', label: pkg.title }, ...(pkg.gallery ?? DEFAULT_PHOTOS)];
 
   return (
     <>
       <SEO
-        title={`${selectedPkg.title} (${aed(selectedPkg.price)}) | Dubai Dune Tours`}
-        description={`${aed(selectedPkg.price)} ${UNIT_LABEL[selectedPkg.priceUnit]}. ${selectedPkg.tagline} Pay on arrival.`}
-        canonical={`/evening-safari/${selectedPkg.slug}`}
-        ogImage={selectedPkg.image}
+        title={`${pkg.title} (${aed(pkg.price)}) | Dubai Dune Tours`}
+        description={`${aed(pkg.price)} ${UNIT_LABEL[pkg.priceUnit]}. ${pkg.tagline} Pay on arrival.`}
+        canonical={path}
+        ogImage={pkg.image}
         ogType="product"
-        schema={[
-          getBreadcrumbSchema(breadcrumbs, `/evening-safari/${selectedPkg.slug}`),
-          getTouristTripSchema(selectedPkg, canonicalUrl),
-        ]}
+        schema={[getBreadcrumbSchema(breadcrumbs, path), getTouristTripSchema(pkg, canonicalUrl)]}
       />
 
-      <PageHero
-        dark={true}
-        label={`Dubai Desert Safari · Tier ${selectedPkg.tier}`}
-        title={selectedPkg.title}
-        subtitle={selectedPkg.tagline}
-        breadcrumbs={breadcrumbs}
-        primaryCta={{ label: 'Instant WhatsApp Booking', href: getWhatsAppLink(selectedPkg.whatsAppText) }}
-        price={aed(selectedPkg.price)}
-        priceNote={
-          selectedPkg.priceUnit === 'vehicle'
-            ? 'per car (up to 6) · no deposit'
-            : selectedPkg.priceUnit === 'group'
-              ? 'one price · no deposit'
-              : 'per person · no deposit'
-        }
-      />
+      <div className="bg-[#FBF8F3]">
+        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-24 sm:pt-28 lg:pt-32 pb-10 sm:pb-16">
+          {/* Breadcrumb */}
+          <nav aria-label="Breadcrumb" className="mb-3 sm:mb-4 flex items-center gap-1 text-xs sm:text-[13px] font-semibold text-[#56657A]">
+            <Link to="/" className="hover:text-[#C2410C]">Home</Link>
+            <ChevronRight size={12} />
+            <Link to="/desert-safari" className="hover:text-[#C2410C]">Packages</Link>
+            <ChevronRight size={12} />
+            <span className="text-[#0F172A] truncate">{pkg.title}</span>
+          </nav>
 
-      <section className="py-8 sm:py-14 bg-[#F8F6F0]">
-        <div className="max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 sm:gap-10">
-            
-            {/* Left 2 Columns: Image & Inclusions */}
-            <div className="lg:col-span-2 space-y-6 sm:space-y-8">
-              
-              {/* Feature Image Banner */}
-              <div className="relative rounded-2xl sm:rounded-3xl overflow-hidden aspect-[16/9] shadow-xl">
-                <PackageImage pkg={selectedPkg} eager />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent" />
-                <div className="absolute bottom-3 left-3 right-3 sm:bottom-4 sm:left-4 sm:right-4 flex items-center justify-between text-white text-[11px] sm:text-sm font-bold">
-                  <span className="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl">
-                    <Clock size={14} className="text-[#C2410C]" /> {selectedPkg.duration}
-                  </span>
-                  <span className="flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl">
-                    <MapPin size={14} className="text-[#C2410C]" /> {selectedPkg.location}
-                  </span>
-                </div>
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_400px] gap-6 lg:gap-10 items-start">
+            {/* Left: photos, story, inclusions, timings */}
+            <div className="min-w-0">
+              <PhotoMosaic photos={photos} title={pkg.title} />
+
+              <div className="mt-5 sm:mt-7 inline-flex flex-wrap items-center gap-x-2 gap-y-1 rounded-full border border-sand bg-white px-3 py-1.5 text-[10px] sm:text-[11px] font-black uppercase tracking-[0.14em] text-[#0F172A]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[#C2410C]" />
+                {KIND[pkg.category]} <span className="text-slate-300">·</span> {vehicleLabel(pkg)} <span className="text-slate-300">·</span> {pkg.location}
               </div>
 
-              {selectedPkg.video && (
-                <div className="bg-[#0F172A] rounded-2xl sm:rounded-3xl p-3 sm:p-4 shadow-xl">
-                  <div className="text-white text-sm sm:text-base font-extrabold mb-2.5 px-1">Take a look around the camp</div>
-                  <video
-                    src={selectedPkg.video}
-                    poster={selectedPkg.videoPoster}
-                    controls
-                    playsInline
-                    preload="none"
-                    className="w-full max-h-[70vh] rounded-xl bg-black"
-                  />
-                </div>
-              )}
+              <h1 className="mt-3 text-[34px] leading-[1.05] sm:text-5xl lg:text-[56px] font-black tracking-[-0.03em] text-[#0F172A]">
+                {pkg.title}
+              </h1>
+              <p className="mt-3 text-base sm:text-lg font-medium text-[#334155] leading-relaxed max-w-3xl">{pkg.tagline}</p>
 
-              {/* Photo Highlights Strip */}
-              <div className="grid grid-cols-3 gap-2 sm:gap-3">
-                {(selectedPkg.gallery ?? DEFAULT_PHOTOS).map((photo) => (
-                  <div key={photo.src} className="relative aspect-[4/3] rounded-xl sm:rounded-2xl overflow-hidden shadow-sm border border-sand">
-                    <img
-                      src={photo.src}
-                      srcSet={srcSet(photo.src)}
-                      sizes={CARD_SIZES}
-                      alt={`${photo.label}, ${selectedPkg.title}`}
-                      className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
-                      loading="lazy"
-                      decoding="async"
-                    />
-                    <span className="absolute bottom-1 left-1.5 sm:bottom-1.5 sm:left-2 bg-black/60 backdrop-blur-sm text-white text-[9px] sm:text-[10px] font-bold px-1.5 py-0.5 rounded">{photo.label}</span>
+              {/* Quick facts */}
+              <div className="mt-5 grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                {[
+                  { icon: Clock, k: 'Duration', v: pkg.duration },
+                  { icon: Users, k: 'Vehicle', v: pkg.priceUnit === 'vehicle' ? 'Private · up to 6' : vehicleLabel(pkg) },
+                  { icon: MapPin, k: 'Where', v: pkg.location },
+                  pkg.reviewsCount > 0
+                    ? { icon: Star, k: 'Rated', v: `${pkg.rating} · ${pkg.reviewsCount}+ reviews` }
+                    : { icon: ShieldCheck, k: 'Booking', v: 'Pay on the day' },
+                ].map(({ icon: Icon, k, v }) => (
+                  <div key={k} className="rounded-2xl bg-white border border-sand px-3.5 py-3">
+                    <div className="flex items-center gap-1.5 text-[10px] font-black uppercase tracking-[0.12em] text-[#56657A]">
+                      <Icon size={12} className="text-[#C2410C]" /> {k}
+                    </div>
+                    <div className="mt-1 text-sm font-bold text-[#0F172A] leading-snug">{v}</div>
                   </div>
                 ))}
               </div>
 
-              {/* What is Included */}
-              <div className="bg-white rounded-2xl sm:rounded-3xl p-4 sm:p-8 border border-sand shadow-sm">
-                <h2 className="text-lg sm:text-2xl font-extrabold text-[#0F172A] mb-3 sm:mb-4">
-                  What's Included in {selectedPkg.title}
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
-                  {selectedPkg.includes.map((inc, i) => (
-                    <div key={i} className="flex items-start gap-2.5 text-xs sm:text-base font-semibold text-[#1E293B]">
-                      <div className="w-5 h-5 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0 mt-0.5">
+              {pkg.priceNote && (
+                <p className="mt-4 rounded-2xl bg-[#FFF7ED] border border-[#FED7AA] px-4 py-3 text-sm font-semibold text-[#7C2D12]">
+                  <span className="font-black">Price: </span>{aed(pkg.price)} {UNIT_LABEL[pkg.priceUnit]}. {pkg.priceNote}
+                </p>
+              )}
+
+              {/* On phones the booking card comes right after the intro */}
+              <div className="lg:hidden mt-6">
+                <BookingCard packages={[pkg]} source="detail_card_m" anchorId="book-m" />
+              </div>
+
+              {pkg.video && (
+                <div className="mt-8 rounded-3xl bg-[#0F172A] p-3 sm:p-4">
+                  <div className="text-white text-sm sm:text-base font-extrabold mb-2.5 px-1">Take a look around the camp</div>
+                  <video src={pkg.video} poster={pkg.videoPoster} controls playsInline preload="none" className="w-full max-h-[70vh] rounded-2xl bg-black" />
+                </div>
+              )}
+
+              {/* Everything included */}
+              <section id="included" className="mt-8 sm:mt-10 scroll-mt-28 rounded-3xl bg-white border border-sand p-5 sm:p-8">
+                <h2 className="text-xl sm:text-2xl font-black tracking-tight text-[#0F172A]">Everything included</h2>
+                <ul className="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3">
+                  {pkg.includes.map((inc) => (
+                    <li key={inc} className="flex items-start gap-2.5 text-sm sm:text-[15px] font-semibold text-[#1E293B] leading-snug">
+                      <span className="w-5 h-5 rounded-full bg-[#C2410C] text-white flex items-center justify-center shrink-0 mt-0.5">
                         <Check size={12} strokeWidth={3} />
-                      </div>
-                      <span className="leading-snug">{inc}</span>
-                    </div>
+                      </span>
+                      {inc}
+                    </li>
                   ))}
-                </div>
+                </ul>
+                {pkg.excludes && pkg.excludes.length > 0 && (
+                  <div className="mt-5 pt-4 border-t border-slate-100">
+                    <div className="text-xs font-black uppercase tracking-[0.12em] text-[#56657A] mb-2">Not included</div>
+                    <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2">
+                      {pkg.excludes.map((ex) => (
+                        <li key={ex} className="flex items-start gap-2 text-sm font-medium text-[#56657A]">
+                          <XIcon size={14} className="shrink-0 mt-0.5 text-slate-400" /> {ex}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+
+              <div className="mt-8">
+                <TimingsPickup itinerary={pkg.itinerary} pickupInfo={pkg.pickupInfo} />
               </div>
 
-              <TimingsPickup itinerary={selectedPkg.itinerary} pickupInfo={selectedPkg.pickupInfo} />
-
-              {/* Guarantee Box */}
-              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl sm:rounded-3xl p-4 sm:p-7 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div className="flex items-center gap-3.5 text-center sm:text-left">
-                  <div className="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
-                    <ShieldCheck size={24} />
-                  </div>
-                  <div>
-                    <h4 className="text-sm sm:text-base font-extrabold text-emerald-900">Direct Operator Guarantee</h4>
-                    <p className="text-xs sm:text-sm text-emerald-800 font-medium">Free Hotel Pickup • Pay on Arrival • Zero Booking Fees</p>
-                  </div>
+              <div className="mt-8 rounded-3xl bg-[#0F172A] text-white p-5 sm:p-7 flex flex-col sm:flex-row sm:items-center gap-4">
+                <div className="w-12 h-12 rounded-2xl bg-[#C2410C] flex items-center justify-center shrink-0">
+                  <ShieldCheck size={24} />
                 </div>
-                <a
-                  href={getWhatsAppLink(selectedPkg.whatsAppText)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full sm:w-auto text-center shrink-0 bg-emerald-700 hover:bg-emerald-800 active:scale-98 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition-all shadow-md h-[46px] flex items-center justify-center"
-                >
-                  Confirm on WhatsApp →
-                </a>
-              </div>
-
-            </div>
-
-            {/* Right Column: Sticky Booking Widget */}
-            <div className="lg:col-span-1">
-              <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border-2 border-[#C2410C] shadow-xl sticky top-28">
-                <div className="flex items-center justify-between mb-3.5">
-                  <span className="text-[11px] font-black uppercase tracking-wider text-[#9A3412] bg-[#C2410C]/10 px-2.5 py-1 rounded-full">
-                    Direct Rate
-                  </span>
-                  {selectedPkg.reviewsCount > 0 && (
-                    <div className="flex items-center gap-1 text-amber-700 text-xs font-bold">
-                      <Star size={13} className="fill-amber-500" />
-                      <span>{selectedPkg.rating} ({selectedPkg.reviewsCount}+ reviews)</span>
-                    </div>
-                  )}
+                <div className="flex-1">
+                  <div className="text-base sm:text-lg font-black">Book with the operator, not a reseller</div>
+                  <p className="text-sm text-white/75 font-medium mt-0.5">Our own Land Cruisers and camp · free hotel pickup · pay cash or card on the day · free cancellation up to 24 hours before.</p>
                 </div>
-
-                <div className="mb-5">
-                  {selectedPkg.originalPrice > selectedPkg.price && (
-                    <div className="text-xs text-[#56657A] line-through font-bold">
-                      {aed(selectedPkg.originalPrice)}
-                    </div>
-                  )}
-                  <div className="flex items-baseline gap-1.5">
-                    <span className="text-3xl sm:text-4xl font-black text-[#0F172A]">
-                      {aed(selectedPkg.price)}
-                    </span>
-                    <span className="text-xs sm:text-sm font-semibold text-[#56657A]">{UNIT_LABEL[selectedPkg.priceUnit]}</span>
-                  </div>
-                  {selectedPkg.priceNote && (
-                    <p className="text-xs text-[#0F172A] font-semibold mt-1.5 leading-snug">{selectedPkg.priceNote}</p>
-                  )}
-                  <div className="text-xs text-emerald-700 font-bold mt-1.5">
-                    ✓ Free hotel pickup & drop-off (see areas below)
-                  </div>
-                  <div className="text-xs text-[#475569] font-semibold mt-1 flex items-center gap-1">
-                    <Clock size={12} className="text-[#C2410C]" /> {selectedPkg.pickupInfo}
-                  </div>
-                </div>
-
-                <div className="space-y-2.5 mb-5 pt-3.5 border-t border-slate-100 text-xs text-[#475569] font-medium">
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-emerald-700 shrink-0" /> Pay cash or card to driver on arrival
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-emerald-700 shrink-0" /> Free cancellation up to 24h prior
-                  </div>
-                  <div className="flex items-center gap-2">
-                    <Check size={14} className="text-emerald-700 shrink-0" /> Instant confirmation on WhatsApp
-                  </div>
-                </div>
-
-                <QuickBook packages={[selectedPkg]} source="detail_widget" />
-
-                <Link
-                  to={`/book?package=${selectedPkg.id}`}
-                  className="mt-2.5 w-full h-11 rounded-xl border-2 border-[#0F172A] text-[#0F172A] hover:bg-[#0F172A] hover:text-white font-bold text-sm inline-flex items-center justify-center transition-colors"
-                >
-                  Book with online form
-                </Link>
-
-                <div className="text-center mt-3.5">
-                  <span className="text-[11px] text-[#56657A] font-semibold">
-                    No card required • Fast WhatsApp reply
-                  </span>
-                </div>
+                <a href="#book" className="hidden lg:inline-flex shrink-0 h-11 px-5 rounded-xl bg-white text-[#0F172A] font-black text-sm items-center">Check availability</a>
               </div>
             </div>
 
+            {/* Right: sticky booking card (desktop) */}
+            <aside className="hidden lg:block [@media(min-height:880px)]:sticky top-28">
+              <BookingCard packages={[pkg]} source="detail_card" />
+            </aside>
           </div>
         </div>
-      </section>
-      <AddOnsSection packageId={selectedPkg.id} />
+      </div>
+      <AddOnsSection packageId={pkg.id} />
     </>
   );
 }

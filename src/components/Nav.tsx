@@ -89,8 +89,10 @@ export default function Nav() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Inner pages open on a dark hero, so the unscrolled transparent bar needs light text.
-  const onDark = location.pathname !== '/' && !scrolled;
+  // Most pages (and the home page) open on a dark hero, so the unscrolled transparent bar
+  // needs light text. Package pages open on a light page with a photo mosaic instead.
+  const lightTop = location.pathname.startsWith('/evening-safari/') || location.pathname === '/morning-safari';
+  const onDark = !lightTop && !scrolled;
   const linkCls = onDark
     ? 'text-white/85 hover:text-white hover:bg-white/10'
     : 'text-[#334155] hover:bg-slate-100';
