@@ -308,7 +308,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     imageContain: true,
     detailPath: '/evening-safari/standard-private-car',
     includes: [
-      'Private 4×4 Land Cruiser with private hotel pickup & drop-off',
+      'Brand-new Toyota Land Cruiser LC300 GX.R, private with hotel pickup & drop-off',
       'Red dune bashing',
       'Golden hour sunset photo stop',
       'Camel ride & sandboarding',
@@ -501,7 +501,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     image: '/images/real/land-cruiser-sunset.webp',
     detailPath: '/morning-safari',
     includes: [
-      'Private 4×4 Land Cruiser for your group',
+      'Brand-new Toyota Land Cruiser LC300 GX.R, private for your group',
       'Sunset dune bashing',
       'Sandboarding',
       'Scenic sunset photography stops',
@@ -535,7 +535,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       { src: '/images/real/camel-ride.webp', label: 'Short camel ride' },
     ],
     includes: [
-      'Private 4×4 Land Cruiser for your group only',
+      'Brand-new Toyota Land Cruiser LC300 GX.R, for your group only',
       'Hotel pickup and drop-off',
       'Dune bashing',
       'Sandboarding',
@@ -575,7 +575,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     imageContain: true,
     detailPath: '/morning-safari',
     includes: [
-      'Private Land Cruiser & professional licensed driver',
+      'Brand-new Toyota Land Cruiser LC300 GX.R & professional licensed driver',
       'Stunning sunrise view over untouched red dunes',
       'Sunrise dune bashing & sandboarding',
       'Arabic coffee, dates & a short camel ride',
@@ -611,7 +611,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     image: '/images/real/dune-jump.webp',
     detailPath: '/morning-safari',
     includes: [
-      'Private 4×4 Land Cruiser for up to 6 guests',
+      'Brand-new Toyota Land Cruiser LC300 GX.R, private for up to 6 guests',
       'Red dune bashing in Lehbab & sandboarding',
       'Camel ride photo opportunity',
       'Chilled bottled water & refreshments',
