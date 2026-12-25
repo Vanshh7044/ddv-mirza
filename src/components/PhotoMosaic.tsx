@@ -88,7 +88,7 @@ export default function PhotoMosaic({ photos, title }: { photos: MosaicPhoto[]; 
             <span className="tabular-nums">{open + 1} / {list.length} · {list[open].label}</span>
             <button type="button" aria-label="Close photos" className="w-10 h-10 rounded-full hover:bg-white/10 flex items-center justify-center"><X size={20} /></button>
           </div>
-          <div className="relative flex-1 flex items-center justify-center px-2 pb-6" onClick={(e) => e.stopPropagation()}>
+          <div className="relative flex-1 min-h-0 flex items-center justify-center px-2 pb-6" onClick={(e) => e.stopPropagation()}>
             <img src={list[open].src} alt={list[open].label} className="max-h-full max-w-full rounded-xl object-contain" />
             {list.length > 1 && (
               <>

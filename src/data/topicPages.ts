@@ -46,7 +46,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     ],
     packageIds: ['private-short-safari', 'sunrise-safari', 'morning-safari', 'private-evening-safari', 'standard-private-car', 'premium-private-car', 'standard-private-buggy', 'premier-private-buggy', 'lama-private-setup', 'can-am-buggy', 'private-overnight-safari'],
     photos: [
-      { src: '/images/real/land-cruiser-sunset-front.webp', alt: 'Private Land Cruiser on the red dunes at sunset' },
+      { src: '/images/real/land-cruiser-sunset-front-v2.webp', alt: 'Private Land Cruiser on the red dunes at sunset' },
       { src: '/images/real/group-land-cruiser-dunes.webp', alt: 'A family on a private desert safari next to their Land Cruiser' },
       { src: '/images/real/friends-dune-top.webp', alt: 'Friends sitting on a dune top during a private safari' },
     ],

@@ -529,7 +529,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     rating: 0,
     reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
     badge: 'PRIVATE CAR',
-    image: '/images/real/land-cruiser-sunset-front.webp',
+    image: '/images/real/land-cruiser-sunset-front-v2.webp',
     imageContain: true,
     detailPath: '/evening-safari/private-short-safari',
     gallery: [
@@ -904,8 +904,8 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     image: '/images/real/camp-night.webp',
     detailPath: '/evening-safari/new-year-fireworks',
     gallery: [
-      { src: '/images/real/land-cruiser-sunset-front.webp', label: 'Private Land Cruiser' },
-      { src: '/images/real/camp-stage-night.webp', label: 'The camp at night' },
+      { src: '/images/real/land-cruiser-sunset-front-v2.webp', label: 'Private Land Cruiser' },
+      { src: '/images/real/premier-camp-crowd.webp', label: 'Evening at the camp' },
       { src: '/images/real/camp-dusk-gazebos.webp', label: 'The camp at dusk' },
       { src: '/images/real/camp-overview.webp', label: 'Camp seating' },
     ],
