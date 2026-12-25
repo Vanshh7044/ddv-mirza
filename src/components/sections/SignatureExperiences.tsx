@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Crown, MessageCircle, ArrowRight, Moon, Car } from 'lucide-react';
+import { Crown, MessageCircle, ArrowRight, Moon, Car, PartyPopper } from 'lucide-react';
 import { SAFARI_PACKAGES, getWhatsAppLink, aed } from '../../data/safariPackages';
 import { trackWhatsAppClick } from '../../utils/analytics';
 import PackageImage from '../PackageImage';
@@ -7,6 +7,16 @@ import PackageImage from '../PackageImage';
 // Featured private packages on the homepage. The default is the signature trio; the
 // overnight variant gives the overnight packages a section of their own.
 const VARIANTS = {
+  newyear: {
+    id: 'new-year',
+    ids: ['new-year-fireworks'],
+    Icon: PartyPopper,
+    eyebrow: '31 December only',
+    title: 'New Year Fireworks in the Desert',
+    subtitle: 'Private car, pickup and drop-off, safari camp and fireworks. One price for your whole car.',
+    bg: 'bg-[#0F172A]',
+    grid: 'grid-cols-1 max-w-xl mx-auto',
+  },
   signature: {
     id: 'signature',
     ids: ['lama-private-setup', 'premier-private-buggy', 'can-am-buggy'],

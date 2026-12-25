@@ -34,6 +34,7 @@ const desertSafariMenu = [
   {
     heading: 'VIP & Private Setups',
     items: [
+      { label: `New Year Fireworks (${aed(PRICES.newYearFireworks)})`, sub: '31 Dec only · private car', href: '/evening-safari/new-year-fireworks' },
       { label: 'VIP Traditional Arabic', sub: `${aed(PRICES.vipTraditional)} / 2 adults · Falcon & Majlis`, href: '/vip-traditional-arabic' },
       { label: 'Private Desert Camp Setup', sub: `From ${aed(PRICES.privateCamp)} · Custom Private Camp`, href: '/private-desert-setup' },
       { label: 'Luxury Private Overnight', sub: `${aed(PRICES.privateOvernightSafari)} per car · all inclusive`, href: '/evening-safari/private-overnight-safari' },
@@ -53,6 +54,7 @@ const desertSafariMenu = [
 ];
 
 const mobileMenuItems = [
+  { label: `🎆 New Year Fireworks (${aed(PRICES.newYearFireworks)})`, sub: '31 Dec only · private car', to: '/evening-safari/new-year-fireworks' },
   { label: `⭐ Evening Standard (${aed(PRICES.eveningStandard)})`, sub: 'Dune Bashing, BBQ & Shows', to: '/evening-safari/standard' },
   { label: `🔥 Evening Premium (${aed(PRICES.eveningPremium)})`, sub: 'Priority Seating & Live Grill', to: '/evening-safari/premium' },
   { label: `🏍️ Premium + 30-min Quad (${aed(PRICES.premiumQuad)})`, sub: 'Most booked combo', to: '/evening-safari/premium-quad' },
