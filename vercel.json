@@ -50,6 +50,11 @@
   ],
   "redirects": [
     {
+      "source": "/evening-safari/new-year-fireworks",
+      "destination": "/",
+      "permanent": false
+    },
+    {
       "source": "/evening-safari/short-desert-safari",
       "destination": "/evening-safari/private-short-safari",
       "permanent": true

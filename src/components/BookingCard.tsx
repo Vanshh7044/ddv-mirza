@@ -80,7 +80,7 @@ export default function BookingCard({
   const seats = Math.min(guests, maxGuests);
   const total = perPerson ? pkg.price * seats : pkg.price;
 
-  const dateText = pkg.eventDate ? prettyDate(pkg.eventDate) : date ? prettyDate(date) : 'Flexible, please suggest';
+  const dateText = date ? prettyDate(date) : 'Flexible, please suggest';
   const totalNote = perCar
     ? `1 private car · up to 6 guests · ${aed(Math.round(pkg.price / seats))} each`
     : perPerson
@@ -156,9 +156,6 @@ export default function BookingCard({
       {/* Date */}
       <div className="mt-3 rounded-xl border border-slate-200 bg-white px-3 pt-2 pb-2.5">
         <label htmlFor={`bc-date-${source}`} className="text-[10px] font-black uppercase tracking-[0.12em] text-[#56657A]">Date</label>
-        {pkg.eventDate ? (
-          <div id={`bc-date-${source}`} className="mt-0.5 text-sm font-bold text-[#0F172A]">{prettyDate(pkg.eventDate)} only</div>
-        ) : (
         <input
           id={`bc-date-${source}`}
           type="date"
@@ -167,8 +164,7 @@ export default function BookingCard({
           onChange={(e) => setDate(e.target.value)}
           className="mt-0.5 w-full bg-transparent text-sm font-bold text-[#0F172A] outline-none"
         />
-        )}
-        {days && !pkg.eventDate && (
+        {days && (
           <div className="mt-1.5 flex gap-1.5">
             {(['today', 'tomorrow'] as const).map((k) => (
               <button

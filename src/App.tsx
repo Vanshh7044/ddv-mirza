@@ -29,7 +29,6 @@ export default function App() {
       />
       <Hero />
       <TrustStrip />
-      <SignatureExperiences variant="newyear" />
       <PackageGrid />
       <div className="cv-auto"><SignatureExperiences /></div>
       <div className="cv-auto"><PrivateToursSection /></div>

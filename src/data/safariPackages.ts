@@ -35,8 +35,6 @@ export interface SafariPackage {
   videoPoster?: string;
   /** One clear line on what the price covers (per person vs per car, shared vs private). */
   priceNote?: string;
-  /** One-night events: the booking card shows this date (YYYY-MM-DD) instead of a date picker. */
-  eventDate?: string;
   whatsAppText: string;
   detailPath: string;
 }
@@ -80,7 +78,6 @@ export const PRICES = {
   privateCamp: 2299, // per group up to 8
   privateOvernightSafari: 2200, // private 4x4 overnight safari, per vehicle
   privateOvernight: 3200, // private overnight camp, one price for the group
-  newYearFireworks: 1500, // 31 Dec: private premier car, pickup and drop-off, fireworks, safari camp, per car
   // City tours & cruises
   dubaiCityTour: 650, // per private car, up to 6
   abuDhabiCityTour: 950, // per private car, up to 6
@@ -881,41 +878,6 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'Camel ride at sunset',
     ],
     whatsAppText: wa('Lama Premium Private Setup + Gazebo', PRICES.lamaPrivate, 'group'),
-  },
-
-  {
-    id: 'new-year-fireworks',
-    slug: 'new-year-fireworks',
-    category: 'vip',
-    tier: '21',
-    title: "New Year's Eve Fireworks Safari",
-    tagline: 'See in the New Year in the desert: a private premier car, pickup and drop-off, the safari camp and a fireworks show.',
-    price: PRICES.newYearFireworks,
-    originalPrice: PRICES.newYearFireworks,
-    priceUnit: 'vehicle',
-    duration: '31 December',
-    location: 'Desert Camp',
-    pickupInfo: '31 December only · pickup time confirmed on WhatsApp',
-    priceNote: 'One price for the whole car, not per person. 31 December only.',
-    rating: 0,
-    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
-    badge: '31 DEC ONLY',
-    eventDate: '2026-12-31',
-    image: '/images/real/camp-night.webp',
-    detailPath: '/evening-safari/new-year-fireworks',
-    gallery: [
-      { src: '/images/real/land-cruiser-sunset-front-v2.webp', label: 'Private Land Cruiser' },
-      { src: '/images/real/premier-camp-crowd.webp', label: 'Evening at the camp' },
-      { src: '/images/real/camp-dusk-gazebos.webp', label: 'The camp at dusk' },
-      { src: '/images/real/camp-overview.webp', label: 'Camp seating' },
-    ],
-    includes: [
-      'Private premier car for your group',
-      'Private pickup and drop-off',
-      'New Year fireworks show',
-      'Safari camp entry',
-    ],
-    whatsAppText: wa("New Year's Eve Fireworks Safari on 31 December", PRICES.newYearFireworks, 'vehicle', 'Please confirm availability.'),
   },
 
   // ─── CITY TOURS & CRUISES ─────────────────────────────────────────────────
