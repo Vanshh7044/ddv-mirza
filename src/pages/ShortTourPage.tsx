@@ -26,14 +26,14 @@ const CARD: Record<string, { when: string; desc: string; image: string }> = {
   },
   'private-evening-safari': {
     when: 'Evening · 3:30 – 7:30 PM',
-    desc: 'Sunset dune bashing, sandboarding and photo stops in your own car, without the camp and dinner.',
+    desc: 'Sunset dune bashing, sandboarding and photo stops in a private car, without the camp and dinner.',
     image: '/images/real/land-cruiser-sunset.webp',
   },
 };
 
 const PHOTOS = [
   { src: '/images/real/dune-jump.webp', label: 'Morning dunes' },
-  { src: '/images/real/group-land-cruiser-dunes.webp', label: 'Your own Land Cruiser' },
+  { src: '/images/real/group-land-cruiser-dunes.webp', label: 'A private Land Cruiser' },
   { src: '/images/real/friends-dune-top.webp', label: 'On top of the dunes' },
   { src: '/images/real/arabic-coffee-dates.webp', label: 'Arabic coffee & dates' },
   { src: '/images/real/camel-ride.webp', label: 'Camel ride' },
@@ -80,7 +80,7 @@ export default function ShortTourPage() {
                 Morning & Sunrise Desert Safari in Dubai
               </h1>
               <p className="mt-3 text-base sm:text-lg font-medium text-[#334155] leading-relaxed max-w-3xl">
-                Your own Land Cruiser and driver for about four hours in the red dunes: dune bashing, sandboarding and a camel stop, with hotel pickup. One price for the whole car, up to 6 guests.
+                A private Land Cruiser with a driver for about four hours in the red dunes: dune bashing, sandboarding and a camel stop, with hotel pickup. One price for the whole car, up to 6 guests.
               </p>
 
               <div className="lg:hidden mt-6">

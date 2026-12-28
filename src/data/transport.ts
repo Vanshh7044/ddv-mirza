@@ -24,7 +24,7 @@ export const TRANSFER_SERVICES: TransferService[] = [
   { id: 'shj', name: 'Sharjah Airport Transfers', icon: Plane, desc: 'Arrivals and departures at Sharjah International (SHJ), to or from anywhere in Dubai.' },
   { id: 'auh', name: 'Abu Dhabi Airport Transfers', icon: Plane, desc: 'Zayed International (AUH) arrivals and departures, to Dubai or within Abu Dhabi.' },
   { id: 'dxb-auh', name: 'Dubai ↔ Abu Dhabi Transfers', icon: Route, desc: 'Door-to-door intercity rides between hotels, homes, Yas Island and Saadiyat.' },
-  { id: 'city', name: 'Private City Tours', icon: MapIcon, desc: 'Your own car and driver for Dubai or Abu Dhabi sightseeing at your pace.' },
+  { id: 'city', name: 'Private City Tours', icon: MapIcon, desc: 'A private car with a driver for Dubai or Abu Dhabi sightseeing at your pace.' },
   { id: 'hotel', name: 'Hotel Transfers', icon: Building, desc: 'Point-to-point rides between hotels, malls, restaurants and attractions.' },
   { id: 'land-cruiser', name: 'Luxury Land Cruiser Transport', icon: Crown, desc: 'Premium Toyota Land Cruiser with professional driver for VIP and business travel.' },
   { id: 'family', name: 'Family Transportation', icon: Baby, desc: 'Spacious vehicles with room for strollers and luggage. Ask for child seats when booking.' },

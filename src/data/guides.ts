@@ -39,7 +39,7 @@ export const GUIDES: Guide[] = [
     published: '2026-10-05',
     updated: '2026-10-05',
     image: '/images/real/land-cruiser-sunset.webp',
-    answer: `A shared evening desert safari in Dubai costs roughly AED 99–150 per person in 2026, including hotel pickup, dune bashing, camel ride, BBQ dinner and live shows. Adding a 30-minute quad bike ride brings it to about AED 199–260, and a private short tour in your own car is about ${aed(PRICES.privateShort)} per vehicle. Booking directly with an operator is usually cheaper than booking through a resale platform.`,
+    answer: `A shared evening desert safari in Dubai costs roughly AED 99–150 per person in 2026, including hotel pickup, dune bashing, camel ride, BBQ dinner and live shows. Adding a 30-minute quad bike ride brings it to about AED 199–260, and a private short tour in a private car is about ${aed(PRICES.privateShort)} per vehicle. Booking directly with an operator is usually cheaper than booking through a resale platform.`,
     sections: [
       {
         heading: 'Typical desert safari prices in Dubai (2026)',

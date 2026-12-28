@@ -29,13 +29,13 @@ export const TOPIC_PAGES: TopicPage[] = [
   {
     path: '/private-desert-safari-dubai',
     seoTitle: `Private Desert Safari Dubai from ${aed(PRICES.privateShort)} per Car`,
-    seoDescription: `Private desert safari in Dubai in your own Land Cruiser, from ${aed(PRICES.privateShort)} per car, not per person. Sunrise, morning or evening. Private pickup, pay on the day.`,
+    seoDescription: `Private desert safari in Dubai in a private Land Cruiser, from ${aed(PRICES.privateShort)} per car, not per person. Sunrise, morning or evening. Private pickup, pay on the day.`,
     label: 'Private Desert Safari Dubai',
     title: 'Private Desert Safari',
     titleEm: 'in Dubai',
-    subtitle: `Your own Land Cruiser and driver, just for your group. One price for the whole car, from ${aed(PRICES.privateShort)}. Pick a short tour, a full evening with dinner, or a night in the desert.`,
+    subtitle: `A private Land Cruiser with a driver, just for your group. One price for the whole car, from ${aed(PRICES.privateShort)}. Pick a short tour, a full evening with dinner, or a night in the desert.`,
     intro: [
-      'A private desert safari means the car is yours alone: no strangers, your own pickup time and your own pace on the dunes. You pay one price for the whole car, not per person, which works out cheaper than shared tours for families and groups.',
+      'A private desert safari means we send a car and driver just for your group: no strangers, a pickup time you choose and no rushing on the dunes. You pay one price for the whole car, not per person, which works out cheaper than shared tours for families and groups.',
       `Short private tours run at sunrise, in the morning or in the evening and take 3–5 hours with dune bashing, sandboarding and a camel stop. Full evening private safaris add the desert camp with BBQ dinner and live shows, and the premium packages add a dune buggy, a private gazebo or a whole night under the stars.`,
     ],
     points: [
@@ -113,7 +113,7 @@ export const TOPIC_PAGES: TopicPage[] = [
     label: 'Dune Buggy Dubai',
     title: 'Dune Buggy Safari',
     titleEm: 'in Dubai',
-    subtitle: `Drive a dune buggy on the red dunes as part of a private safari, with your own Land Cruiser, dinner and shows. From ${aed(PRICES.standardPrivateBuggy)} for the whole car.`,
+    subtitle: `Drive a dune buggy on the red dunes as part of a private safari, with a private Land Cruiser, dinner and shows. From ${aed(PRICES.standardPrivateBuggy)} for the whole car.`,
     intro: [
       `Our buggy packages are private safaris with a dune buggy ride included. The Exclusive Private Safari (${aed(PRICES.standardPrivateBuggy)}) gives you a 30-minute buggy ride and the standard camp. The Luxury Private Safari (${aed(PRICES.premierBuggy)}) adds the premium camp.`,
       `For the full VIP experience, the Premium VIP Desert Safari (${aed(PRICES.canAmBuggy)}) includes a Can-Am buggy, horse riding, falcon photos and VIP seating, and the Luxury Private Overnight package (${aed(PRICES.privateOvernightSafari)}) adds a night in your own desert camp.`,

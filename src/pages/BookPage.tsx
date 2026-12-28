@@ -266,7 +266,7 @@ export default function BookPage() {
                       })}
                     </div>
                     <p className="text-[11px] text-[#56657A] font-medium mt-1.5">
-                      {privateOnly ? 'This tour is private — the price covers your own vehicle.' : 'Private vehicles available on most tours at extra cost.'}
+                      {privateOnly ? 'This tour is private — the price covers a private car with a driver.' : 'Private vehicles available on most tours at extra cost.'}
                     </p>
                   </div>
 

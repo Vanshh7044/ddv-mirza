@@ -23,7 +23,7 @@ const VARIANTS = {
     Icon: Moon,
     eyebrow: 'Private overnight desert safari',
     title: 'Spend a Night in the Desert',
-    subtitle: 'Sunset, dinner, a night under the stars and sunrise with breakfast, in your own private car.',
+    subtitle: 'Sunset, dinner, a night under the stars and sunrise with breakfast, in a private car.',
     bg: 'bg-[#1E293B]',
     grid: 'grid-cols-1 max-w-xl mx-auto',
   },

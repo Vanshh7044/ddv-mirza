@@ -43,13 +43,13 @@ export default function PrivateToursSection() {
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-12">
           <div className="inline-flex items-center gap-1.5 bg-[#C2410C]/20 text-[#FB923C] px-3 py-1 rounded-full text-[11px] sm:text-xs font-bold uppercase tracking-wider mb-2.5 border border-[#C2410C]/30">
-            <Car size={13} /> Your own car · up to 6 guests
+            <Car size={13} /> Private car with a driver · up to 6 guests
           </div>
           <h2 className="text-2xl sm:text-4xl md:text-5xl font-black tracking-tight text-white mb-2.5">
             Private City Tours
           </h2>
           <p className="text-xs sm:text-base text-slate-300 font-medium">
-            Dubai and Abu Dhabi in your own car with a driver. One price for the whole car, pay on the day.
+            Dubai and Abu Dhabi in a private car with a driver. One price for the whole car, pay on the day.
           </p>
         </div>
 
