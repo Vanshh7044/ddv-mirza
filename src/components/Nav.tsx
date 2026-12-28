@@ -13,7 +13,8 @@ const desertSafariMenu = [
       { label: `Premium Package (${aed(PRICES.eveningPremium)})`, sub: 'Priority Seating & Live Grill', href: '/evening-safari/premium' },
       { label: `Standard + Quad (${aed(PRICES.standardQuad)})`, sub: 'Safari + 30-min quad bike', href: '/evening-safari/standard-quad' },
       { label: `Premium + Quad (${aed(PRICES.premiumQuad)})`, sub: 'Most booked · 30-min quad', href: '/evening-safari/premium-quad' },
-      { label: `VIP Private Dinner (${aed(PRICES.eveningVip)})`, sub: 'Per person · VIP seating', href: '/evening-safari/vip' },
+      { label: `VIP Safari + Dinner (${aed(PRICES.eveningVip)})`, sub: 'Per person · VIP seating', href: '/evening-safari/vip' },
+      { label: `VIP + Sofa Seating (${aed(PRICES.eveningVipSofa)})`, sub: 'Per person · sofa seating', href: '/evening-safari/vip-sofa' },
       { label: `Standard Private Evening Safari (${aed(PRICES.eveningStandardPrivate)})`, sub: 'Evening Standard in your own car', href: '/evening-safari/standard-private-car' },
       { label: `Private Premium Pickup Safari (${aed(PRICES.eveningPremiumPrivate)})`, sub: 'Evening Premium in your own car', href: '/evening-safari/premium-private-car' },
       { label: `Exclusive Private + 30-min Buggy (${aed(PRICES.standardPrivateBuggy)})`, sub: 'Private car, buggy, BBQ & shows', href: '/evening-safari/standard-private-buggy' },
@@ -43,8 +44,10 @@ const desertSafariMenu = [
   {
     heading: 'City Tours & Cruises',
     items: [
-      { label: `Dubai City Tour (${aed(PRICES.dubaiCityTour)})`, sub: 'Private car · up to 6 people', href: '/tours/dubai-city-tour' },
-      { label: `Abu Dhabi City Tour (${aed(PRICES.abuDhabiCityTour)})`, sub: 'Private car · Grand Mosque & more', href: '/tours/abu-dhabi-city-tour' },
+      { label: `Dubai Sharing Tour (from ${aed(PRICES.dubaiCityShared)})`, sub: `Per person · full day ${aed(PRICES.dubaiCityFullShared)}`, href: '/tours/dubai-city-tour-sharing' },
+      { label: `Private Dubai Tour (from ${aed(PRICES.dubaiCityTour)})`, sub: `Per car · full day ${aed(PRICES.dubaiCityFullPrivate)}`, href: '/tours/dubai-city-tour' },
+      { label: `Abu Dhabi Sharing (from ${aed(PRICES.abuDhabiShared)})`, sub: `Per person · full day ${aed(PRICES.abuDhabiFullShared)}`, href: '/tours/abu-dhabi-city-tour-sharing' },
+      { label: `Private Abu Dhabi (from ${aed(PRICES.abuDhabiPrivate)})`, sub: `Per car · full day ${aed(PRICES.abuDhabiCityTour)}`, href: '/tours/private-abu-dhabi-tour' },
       { label: `Grand Mosque Tour (${aed(PRICES.grandMosqueTour)})`, sub: 'Private car · Sheikh Zayed Mosque', href: '/tours/sheikh-zayed-grand-mosque-tour' },
       { label: `Marina Dinner Cruise (${aed(PRICES.dhowCruise)})`, sub: 'Dinner cruise with hotel pickup', href: '/tours/dinner-cruise-dubai-marina' },
       { label: `City + Safari Combo (${aed(PRICES.cityTourSafariCombo)})`, sub: 'Full day, best value', href: '/tours/dubai-city-tour-desert-safari-combo' },
@@ -56,7 +59,7 @@ const mobileMenuItems = [
   { label: `⭐ Evening Standard (${aed(PRICES.eveningStandard)})`, sub: 'Dune Bashing, BBQ & Shows', to: '/evening-safari/standard' },
   { label: `🔥 Evening Premium (${aed(PRICES.eveningPremium)})`, sub: 'Priority Seating & Live Grill', to: '/evening-safari/premium' },
   { label: `🏍️ Premium + 30-min Quad (${aed(PRICES.premiumQuad)})`, sub: 'Most booked combo', to: '/evening-safari/premium-quad' },
-  { label: `👑 VIP Private Dinner (${aed(PRICES.eveningVip)})`, sub: 'Per person · VIP seating', to: '/evening-safari/vip' },
+  { label: `👑 VIP Safari + Dinner (${aed(PRICES.eveningVip)})`, sub: 'Per person · VIP seating', to: '/evening-safari/vip' },
   { label: `🚙 Private Premium Pickup (${aed(PRICES.eveningPremiumPrivate)})`, sub: 'Evening Premium in your own car', to: '/evening-safari/premium-private-car' },
   { label: `🏎️ Standard Private + Buggy (${aed(PRICES.standardPrivateBuggy)})`, sub: 'Private car, buggy, BBQ & shows', to: '/evening-safari/standard-private-buggy' },
   { label: `🏜️ Luxury Private + Buggy (${aed(PRICES.premierBuggy)})`, sub: 'Private car, Premium Camp & buggy', to: '/evening-safari/premier-private-buggy' },
@@ -67,7 +70,7 @@ const mobileMenuItems = [
   { label: '🎪 Private Desert Camp Setup', sub: 'Exclusive isolated camp', to: '/private-desert-setup' },
   { label: `🌙 Luxury Private Overnight (${aed(PRICES.privateOvernightSafari)})`, sub: 'Private car · all inclusive', to: '/evening-safari/private-overnight-safari' },
   { label: `✨ Lama Private Gazebo (${aed(PRICES.lamaPrivate)})`, sub: 'Pickup included', to: '/evening-safari/lama-private-setup' },
-  { label: '🏙️ City Tours & Dinner Cruise', sub: `Private cars from ${aed(PRICES.dubaiCityTour)} · up to 6`, to: '/city-tours' },
+  { label: '🏙️ City Tours & Dinner Cruise', sub: `Sharing from ${aed(PRICES.dubaiCityShared)} · private cars from ${aed(PRICES.dubaiCityTour)}`, to: '/city-tours' },
   { label: '📋 View All Packages', sub: 'Compare complete catalogue', to: '/desert-safari' },
 ];
 

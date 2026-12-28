@@ -5,7 +5,7 @@ import PageHero from '../components/PageHero';
 import PackageImage from '../components/PackageImage';
 import FinalCTA from '../components/sections/FinalCTA';
 import QuickBook from '../components/QuickBook';
-import { CITY_TOURS, getWhatsAppLink, aed, UNIT_LABEL } from '../data/safariPackages';
+import { CITY_TOURS, getWhatsAppLink, aed, OFFER_LABEL, UNIT_LABEL, WAS } from '../data/safariPackages';
 import { getBreadcrumbSchema, getTouristTripSchema, BASE_URL } from '../data/schemaData';
 import NotFoundPage from './NotFoundPage';
 
@@ -134,7 +134,7 @@ export default function TourDetailPage() {
           <aside className="lg:col-span-1">
             <div className="bg-white rounded-2xl sm:rounded-3xl p-5 sm:p-8 border-2 border-[#C2410C] shadow-xl lg:sticky lg:top-28">
               <span className="text-[11px] font-black uppercase tracking-wider text-[#9A3412] bg-[#C2410C]/10 px-2.5 py-1 rounded-full">
-                Direct Rate
+                {WAS[tour.id] ? OFFER_LABEL : 'Direct Rate'}
               </span>
               <div className="mt-4 mb-5">
                 {tour.originalPrice > tour.price && (
@@ -150,7 +150,7 @@ export default function TourDetailPage() {
                 <div className="text-xs text-emerald-700 font-bold mt-1">✓ {tour.pickupInfo}</div>
               </div>
               <ul className="space-y-2.5 mb-5 pt-3.5 border-t border-slate-100 text-xs text-[#475569] font-medium">
-                {['Pay cash or card on the day', 'Free cancellation up to 24h prior', tour.priceUnit === 'vehicle' ? 'Price is for the whole car (up to 6)' : tour.priceUnit === 'hour' ? 'Private yacht, priced per hour' : 'Private vehicle option on request'].map((t) => (
+                {['Pay cash or card on the day', 'Free cancellation up to 24h prior', tour.priceUnit === 'vehicle' ? 'Price is for the whole car (up to 6)' : tour.priceUnit === 'hour' ? 'Private yacht, priced per hour' : 'Private car also available'].map((t) => (
                   <li key={t} className="flex items-center gap-2">
                     <Check size={14} className="text-emerald-700 shrink-0" /> {t}
                   </li>

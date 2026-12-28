@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight } from 'lucide-react';
-import { aed, UNIT_LABEL, type SafariPackage } from '../data/safariPackages';
+import { aed, OFFER_LABEL, UNIT_LABEL, WAS, type SafariPackage } from '../data/safariPackages';
 import PackageImage from './PackageImage';
 
 // Card labels: a short tag (badge or type) and the kind of tour for the detail line
@@ -49,6 +49,12 @@ export default function PackageCard({ pkg }: { pkg: SafariPackage }) {
         <div className="border-t border-white/25 mt-3.5 pt-3.5 flex items-baseline gap-1.5">
           <span className="text-2xl sm:text-3xl font-black tracking-tight">{aed(pkg.price)}</span>
           <span className="text-xs sm:text-sm font-medium text-white/75">{UNIT_LABEL[pkg.priceUnit]}</span>
+          {WAS[pkg.id] && (
+            <span className="ml-auto text-right leading-tight">
+              <span className="block text-sm font-bold text-white/70 line-through">{aed(WAS[pkg.id])}</span>
+              <span className="block text-[11px] font-bold text-[#FDBA74]">{OFFER_LABEL}</span>
+            </span>
+          )}
         </div>
       </div>
     </Link>

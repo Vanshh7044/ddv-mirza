@@ -90,7 +90,7 @@ export default function Footer() {
               <Link to="/evening-safari/standard" className="hover:text-[#C2410C] transition-colors inline-block py-1">Evening Standard ({aed(PRICES.eveningStandard)})</Link>
               <Link to="/evening-safari/premium" className="hover:text-[#C2410C] transition-colors inline-block py-1">Evening Premium ({aed(PRICES.eveningPremium)})</Link>
               <Link to="/evening-safari/premium-quad" className="hover:text-[#C2410C] transition-colors inline-block py-1">Premium + 30-min Quad ({aed(PRICES.premiumQuad)})</Link>
-              <Link to="/evening-safari/vip" className="hover:text-[#C2410C] transition-colors inline-block py-1">VIP Private Dinner ({aed(PRICES.eveningVip)})</Link>
+              <Link to="/evening-safari/vip" className="hover:text-[#C2410C] transition-colors inline-block py-1">VIP Evening Safari + Dinner ({aed(PRICES.eveningVip)})</Link>
               <Link to="/evening-safari/standard-private-car" className="hover:text-[#C2410C] transition-colors inline-block py-1">Standard Private Evening Safari ({aed(PRICES.eveningStandardPrivate)})</Link>
               <Link to="/evening-safari/premium-private-car" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Premium Pickup Safari ({aed(PRICES.eveningPremiumPrivate)})</Link>
               <Link to="/evening-safari/standard-private-buggy" className="hover:text-[#C2410C] transition-colors inline-block py-1">Exclusive Private + 30-min Buggy ({aed(PRICES.standardPrivateBuggy)})</Link>
@@ -100,8 +100,8 @@ export default function Footer() {
               <Link to="/morning-safari" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Sunrise Safari ({aed(PRICES.sunrise)})</Link>
               <Link to="/self-drive" className="hover:text-[#C2410C] transition-colors inline-block py-1">Self-Drive Safari (from {aed(PRICES.selfDrive)})</Link>
               <Link to="/vip-traditional-arabic" className="hover:text-[#C2410C] transition-colors inline-block py-1">VIP Traditional Arabic ({aed(PRICES.vipTraditional)})</Link>
-              <Link to="/tours/dubai-city-tour" className="hover:text-[#C2410C] transition-colors inline-block py-1">Dubai City Tour ({aed(PRICES.dubaiCityTour)})</Link>
-              <Link to="/tours/abu-dhabi-city-tour" className="hover:text-[#C2410C] transition-colors inline-block py-1">Abu Dhabi City Tour ({aed(PRICES.abuDhabiCityTour)})</Link>
+              <Link to="/tours/dubai-city-tour" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Dubai City Tour ({aed(PRICES.dubaiCityTour)})</Link>
+              <Link to="/tours/abu-dhabi-city-tour" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Abu Dhabi Full Day ({aed(PRICES.abuDhabiCityTour)})</Link>
               <Link to="/tours/sheikh-zayed-grand-mosque-tour" className="hover:text-[#C2410C] transition-colors inline-block py-1">Grand Mosque Tour ({aed(PRICES.grandMosqueTour)})</Link>
               <Link to="/tours/dinner-cruise-dubai-marina" className="hover:text-[#C2410C] transition-colors inline-block py-1">Marina Dinner Cruise ({aed(PRICES.dhowCruise)})</Link>
               <Link to="/private-desert-setup" className="hover:text-[#C2410C] transition-colors inline-block py-1">Private Desert Camp Setup</Link>

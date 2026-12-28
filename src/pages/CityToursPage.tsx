@@ -24,8 +24,8 @@ export default function CityToursPage() {
   return (
     <>
       <SEO
-        title={`Private Dubai & Abu Dhabi City Tours from ${aed(PRICES.dubaiCityTour)} per Car`}
-        description={`Private Dubai city tour (${aed(PRICES.dubaiCityTour)} per car, up to 6), private Abu Dhabi city tour with Sheikh Zayed Grand Mosque (${aed(PRICES.abuDhabiCityTour)} per car), Marina dhow cruise dinner (${aed(PRICES.dhowCruise)}) and city + safari combos. Free hotel pickup, pay on arrival.`}
+        title={`Dubai & Abu Dhabi City Tours from ${aed(PRICES.dubaiCityShared)}`}
+        description={`Dubai city tours from ${aed(PRICES.dubaiCityShared)} per person sharing or ${aed(PRICES.dubaiCityTour)} per private car, Abu Dhabi from ${aed(PRICES.abuDhabiShared)} per person or ${aed(PRICES.abuDhabiPrivate)} per car, Marina dhow cruise dinner (${aed(PRICES.dhowCruise)}) and city + safari combos. Free hotel pickup, pay on arrival.`}
         canonical="/city-tours"
         schema={[getBreadcrumbSchema(breadcrumbs, '/city-tours'), listSchema]}
       />
@@ -33,11 +33,11 @@ export default function CityToursPage() {
         label="City Tours · Cruises · Combos"
         title="Dubai & Abu Dhabi"
         titleEm="City Tours"
-        subtitle="Private cars with professional drivers for up to 6 people, plus Marina dinner cruises. Pickup from Dubai, Sharjah or Ajman, no deposit — pay on the day."
+        subtitle="Shared tours priced per person, private cars for up to 6 people, plus Marina dinner cruises. Pickup from Dubai, Sharjah or Ajman, no deposit — pay on the day."
         breadcrumbs={breadcrumbs}
         primaryCta={{ label: 'Ask About City Tours', href: getWhatsAppLink('Hi! I would like information about your Dubai / Abu Dhabi city tours.') }}
-        price={aed(PRICES.dubaiCityTour)}
-        priceNote="per private car (up to 6)"
+        price={aed(PRICES.dubaiCityShared)}
+        priceNote="per person, sharing"
       />
       <PackageGrid initialTab="city" />
       <WhyDirect />

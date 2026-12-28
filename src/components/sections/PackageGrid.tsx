@@ -26,7 +26,7 @@ const TABS: { id: Tab; label: string; icon: LucideIcon }[] = [
 ];
 
 // The operator's package order: sharing, then private. Self-drive has its own section at the bottom of the homepage packages.
-const LADDER = ['evening-standard', 'evening-premium', 'standard-quad', 'premium-quad', 'evening-vip', 'private-short-safari', 'morning-safari', 'sunrise-safari', 'private-evening-safari', 'standard-private-car', 'premium-private-car', 'standard-private-buggy', 'premier-private-buggy', 'lama-private-setup', 'can-am-buggy', 'private-overnight-safari'];
+const LADDER = ['evening-standard', 'evening-premium', 'standard-quad', 'premium-quad', 'evening-vip', 'evening-vip-sofa', 'private-short-safari', 'morning-safari', 'sunrise-safari', 'private-evening-safari', 'standard-private-car', 'premium-private-car', 'standard-private-buggy', 'premier-private-buggy', 'lama-private-setup', 'can-am-buggy', 'private-overnight-safari'];
 // Section headings shown above the first package of each group in the main tab
 const GROUP_START: Record<string, string> = {
   'evening-standard': 'Sharing desert safaris · price per person',

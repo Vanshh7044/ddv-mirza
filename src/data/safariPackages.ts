@@ -48,28 +48,29 @@ export const getWhatsAppLink = (text: string) => {
 /**
  * Single source of truth for every price on the site.
  * Change a number here and it flows into cards, menus, SEO titles, schema and WhatsApp messages.
- * Last reviewed: Oct 2026 — aligned with the Dubai Desert Ventures package line-up.
+ * Last reviewed: 28 Dec 2026, from the operator's new price list. The old prices are kept in WAS.
  */
 export const PRICES = {
   // Evening desert safaris (per person)
   eveningStandard: 99,
   eveningPremium: 139,
-  eveningVip: 299,
+  eveningVip: 249,
+  eveningVipSofa: 299, // VIP with sofa seating
   eveningVipPrivate: 1299, // private Land Cruiser for the group, up to 6
-  eveningStandardPrivate: 650, // Evening Standard in a private car, per vehicle
-  eveningPremiumPrivate: 999, // Evening Premium in a private car, per car
+  eveningStandardPrivate: 599, // Evening Standard in a private car, per vehicle
+  eveningPremiumPrivate: 850, // Evening Premium in a private car, per car
   // Safari + 30-min quad combos (per person)
-  standardQuad: 239,
-  premiumQuad: 280,
+  standardQuad: 199,
+  premiumQuad: 239,
   standardPrivateBuggy: 1250, // private Land Cruiser + 30-min buggy + standard camp, per car
   lamaPrivate: 1350, // private gazebo setup at the Lama premium camp, pickup included
   canAmBuggy: 1750, // Premium VIP safari with Can-Am buggy and private pickup
   premierBuggy: 1350, // private car, Premium Camp and one buggy, one price for the group
   // Private short tours (per vehicle, up to 6)
-  privateShort: 550, // Private Short Safari, per car
-  sunrise: 550,
-  morning: 550,
-  eveningExpress: 550,
+  privateShort: 450, // Private Short Safari, per car
+  sunrise: 450,
+  morning: 450,
+  eveningExpress: 450,
   // Self-drive to our camp (per person, no pickup)
   selfDrive: 79, // Standard self-drive: guests drive to the camp, no pickup
   selfDrivePremium: 99, // Premium self-drive: premium camp seating
@@ -79,13 +80,36 @@ export const PRICES = {
   privateOvernightSafari: 2200, // private 4x4 overnight safari, per vehicle
   privateOvernight: 3200, // private overnight camp, one price for the group
   // City tours & cruises
-  dubaiCityTour: 650, // per private car, up to 6
-  abuDhabiCityTour: 950, // per private car, up to 6
-  grandMosqueTour: 850, // per private car, up to 6
+  dubaiCityTour: 399, // half day, per private car, up to 6
+  dubaiCityFullPrivate: 699, // full day, per private car, up to 6
+  dubaiCityShared: 99, // half day, per person, sharing
+  dubaiCityFullShared: 149, // full day, per person, sharing
+  abuDhabiCityTour: 899, // full day premium, per private car, up to 6
+  abuDhabiPrivate: 699, // per private car, up to 6
+  abuDhabiShared: 149, // per person, sharing
+  abuDhabiFullShared: 179, // full day, per person, sharing
+  grandMosqueTour: 550, // per private car, up to 6
   dhowCruise: 200, // per person, hotel pickup & drop-off included
   marinaYacht: 650, // private yacht, per hour (guest capacity being confirmed)
   cityTourSafariCombo: 189,
 } as const;
+
+/** Prices charged until 28 Dec 2026. Shown struck through next to the New Year price; real old prices only. */
+export const WAS: Record<string, number> = {
+  'evening-vip': 299,
+  'standard-quad': 239,
+  'premium-quad': 280,
+  'standard-private-car': 650,
+  'premium-private-car': 999,
+  'private-evening-safari': 550,
+  'private-short-safari': 550,
+  'sunrise-safari': 550,
+  'morning-safari': 550,
+  'dubai-city-tour': 650,
+  'abu-dhabi-city-tour': 950,
+  'grand-mosque-tour': 850,
+};
+export const OFFER_LABEL = 'New Year price';
 
 /** "AED 1,099" — en-US grouping so server and client render identical strings. */
 export const aed = (n: number) => `AED ${n.toLocaleString('en-US')}`;
@@ -186,15 +210,15 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'vip',
     category: 'evening',
     tier: '03',
-    title: 'VIP Private Dinner',
+    title: 'VIP Evening Safari + Dinner',
     tagline: 'VIP seating, falcon & Arabic dress photos, extended dune bashing and every show twice.',
     price: PRICES.eveningVip,
-    originalPrice: 379,
+    originalPrice: WAS['evening-vip'],
     priceUnit: 'person',
     duration: '7 Hours',
     location: 'Lehbab Red Dunes',
     pickupInfo: 'Pickup 2:30–3:30 PM · Back ~9:45 PM',
-    priceNote: 'AED 299 per person.',
+    priceNote: 'Price per person, shared Land Cruiser.',
     itinerary: [
       { time: '2:30–3:30 PM', title: 'Hotel pickup', desc: 'Land Cruiser pickup (time depends on your area).' },
       { time: '3:45 PM', title: 'Extended dune bashing', desc: 'Longer dune bashing session in the Lehbab red dunes.' },
@@ -221,7 +245,49 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
       'BBQ dinner with live grill',
       'Tanoura, belly dance & fire shows (each twice)',
     ],
-    whatsAppText: wa('VIP Private Dinner', PRICES.eveningVip, 'person'),
+    whatsAppText: wa('VIP Evening Safari + Dinner', PRICES.eveningVip, 'person'),
+  },
+  {
+    id: 'evening-vip-sofa',
+    slug: 'vip-sofa',
+    category: 'evening',
+    tier: '28',
+    title: 'VIP + Sofa Seating + Dinner',
+    tagline: 'The VIP evening with sofa seating: falcon & Arabic dress photos, extended dune bashing and every show twice.',
+    price: PRICES.eveningVipSofa,
+    originalPrice: PRICES.eveningVipSofa,
+    priceUnit: 'person',
+    duration: '7 Hours',
+    location: 'Lehbab Red Dunes',
+    pickupInfo: 'Pickup 2:30–3:30 PM · Back ~9:45 PM',
+    priceNote: 'Price per person, shared Land Cruiser.',
+    itinerary: [
+      { time: '2:30–3:30 PM', title: 'Hotel pickup', desc: 'Land Cruiser pickup (time depends on your area).' },
+      { time: '3:45 PM', title: 'Extended dune bashing', desc: 'Longer dune bashing session in the Lehbab red dunes.' },
+      { time: '4:30 PM', title: 'Sandboarding & sunset', desc: 'Unlimited sandboarding runs and sunset photos on a high dune.' },
+      { time: '5:30 PM', title: 'VIP welcome at camp', desc: 'VIP sofa seating, Arabic coffee, dates and welcome snacks.' },
+      { time: '5:45 PM', title: 'Camel, falcon & henna', desc: 'Long camel ride, falcon and Arabic dress photos, henna for ladies.' },
+      { time: '6:30 PM', title: 'Dinner with live grill', desc: 'BBQ dinner with a live grill station.' },
+      { time: '7:30 PM', title: 'Live shows (twice each)', desc: 'Tanoura, belly dance and fire show, each performed twice.' },
+      { time: '9:00 PM', title: 'Drive back', desc: 'Back at your hotel around 9:45 PM.' },
+    ],
+    rating: 0,
+    reviewsCount: 0, // new option, no reviews of its own yet
+    badge: 'VIP SOFA',
+    image: '/images/real/vip-camp-lights.webp',
+    detailPath: '/evening-safari/vip-sofa',
+    includes: [
+      'Hotel pickup & drop-off in a Land Cruiser (shared)',
+      'Extended dune bashing & unlimited sandboarding',
+      'Sunset photo stop on a high dune',
+      'VIP sofa seating at the camp',
+      'Falcon photo & Arabic dress for photos',
+      'Long camel ride & henna for ladies',
+      'Welcome snacks & unlimited soft drinks',
+      'BBQ dinner with live grill',
+      'Tanoura, belly dance & fire shows (each twice)',
+    ],
+    whatsAppText: wa('VIP + Sofa Seating + Dinner', PRICES.eveningVipSofa, 'person'),
   },
 
   // ─── SAFARI + QUAD COMBOS ─────────────────────────────────────────────────
@@ -233,7 +299,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Standard Safari + 30-min Quad',
     tagline: 'The Evening Standard safari plus a 30-minute guided quad bike ride.',
     price: PRICES.standardQuad,
-    originalPrice: 249,
+    originalPrice: WAS['standard-quad'],
     priceUnit: 'person',
     duration: '6–7 Hours',
     location: 'Lehbab Red Dunes',
@@ -263,7 +329,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Premium Safari + 30-min Quad',
     tagline: 'The Evening Premium safari plus a 30-minute guided quad bike ride. Our most booked.',
     price: PRICES.premiumQuad,
-    originalPrice: PRICES.premiumQuad,
+    originalPrice: WAS['premium-quad'],
     priceUnit: 'person',
     duration: '6–7 Hours',
     location: 'Lehbab Red Dunes',
@@ -294,7 +360,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Standard Private Evening Safari',
     tagline: 'The Evening Standard safari in your own private Land Cruiser, with private pickup.',
     price: PRICES.eveningStandardPrivate,
-    originalPrice: PRICES.eveningStandardPrivate,
+    originalPrice: WAS['standard-private-car'],
     priceUnit: 'vehicle',
     duration: '6–7 Hours',
     location: 'Lehbab Red Dunes',
@@ -327,7 +393,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Private Premium Pickup Safari',
     tagline: 'The Evening Premium safari in your own private Land Cruiser, with private pickup.',
     price: PRICES.eveningPremiumPrivate,
-    originalPrice: PRICES.eveningPremiumPrivate,
+    originalPrice: WAS['premium-private-car'],
     priceUnit: 'vehicle',
     duration: '6–7 Hours',
     location: 'Lehbab Red Dunes',
@@ -489,7 +555,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Private Evening Short Tour',
     tagline: 'A private sunset tour in your own Land Cruiser: dune bashing, sandboarding and sunset photos, without the camp.',
     price: PRICES.eveningExpress,
-    originalPrice: PRICES.eveningExpress,
+    originalPrice: WAS['private-evening-safari'],
     priceUnit: 'vehicle',
     duration: '4 Hours',
     location: 'Lehbab Red Dunes',
@@ -517,7 +583,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Private Short Safari',
     tagline: 'The short safari in your own private Land Cruiser: dune bashing, sandboarding and a camel ride, morning or evening.',
     price: PRICES.privateShort,
-    originalPrice: PRICES.privateShort,
+    originalPrice: WAS['private-short-safari'],
     priceUnit: 'vehicle',
     duration: '3–4 Hours',
     location: 'Red Dunes',
@@ -554,7 +620,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Private Sunrise Safari',
     tagline: 'Private 4×4 at dawn: sunrise on empty red dunes, Arabic coffee, camel ride and dune bashing.',
     price: PRICES.sunrise,
-    originalPrice: PRICES.sunrise,
+    originalPrice: WAS['sunrise-safari'],
     priceUnit: 'vehicle',
     duration: '4–5 Hours',
     location: 'Lehbab Red Dunes',
@@ -592,7 +658,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Private Morning Safari',
     tagline: 'Private 4-hour high-adrenaline morning safari in your own Land Cruiser.',
     price: PRICES.morning,
-    originalPrice: PRICES.morning,
+    originalPrice: WAS['morning-safari'],
     priceUnit: 'vehicle',
     duration: '4–5 Hours',
     location: 'Lehbab Red Dunes',
@@ -886,10 +952,10 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     slug: 'dubai-city-tour',
     category: 'city',
     tier: '11',
-    title: 'Dubai City Tour (Private Car)',
+    title: 'Private Dubai City Tour (Half Day)',
     tagline: 'Private car with driver for up to 6: Burj Khalifa, Dubai Marina, Burj Al Arab, Palm Jumeirah, Atlantis, Museum of the Future, Dubai Frame and the old souks.',
     price: PRICES.dubaiCityTour,
-    originalPrice: PRICES.dubaiCityTour,
+    originalPrice: WAS['dubai-city-tour'],
     priceUnit: 'vehicle',
     duration: '4–5 Hours',
     location: 'Old & New Dubai',
@@ -914,14 +980,109 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     whatsAppText: wa('Private Dubai City Tour', PRICES.dubaiCityTour, 'vehicle'),
   },
   {
+    id: 'dubai-city-sharing',
+    slug: 'dubai-city-tour-sharing',
+    category: 'city',
+    tier: '29',
+    title: 'Dubai City Tour (Sharing)',
+    tagline: 'Half-day shared tour of old and new Dubai with hotel pickup, priced per person.',
+    price: PRICES.dubaiCityShared,
+    originalPrice: PRICES.dubaiCityShared,
+    priceUnit: 'person',
+    duration: '4–5 Hours',
+    location: 'Old & New Dubai',
+    pickupInfo: 'Hotel pickup & drop-off · time on WhatsApp',
+    priceNote: 'Price per person, sharing with other guests. We confirm the day\'s stops on WhatsApp.',
+    rating: 0,
+    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
+    badge: 'SHARING',
+    image: '/images/dubai-city-tour-poster-v2.webp',
+    poster: '/images/dubai-city-tour-poster-v2.webp',
+    detailPath: '/tours/dubai-city-tour-sharing',
+    includes: [
+      'Hotel pickup & drop-off',
+      'Shared vehicle with professional driver',
+      'Burj Khalifa, Dubai Marina & Burj Al Arab photo stops',
+      'The Palm Jumeirah & Atlantis The Palm photo stops',
+      'Museum of the Future & Dubai Frame photo stops',
+      'Al Fahidi Historical District, Gold Souk & Spice Souk',
+    ],
+    excludes: ['Attraction entry tickets (e.g. Burj Khalifa, Dubai Frame, Museum of the Future)', 'Meals'],
+    whatsAppText: wa('Dubai City Tour (Sharing)', PRICES.dubaiCityShared, 'person'),
+  },
+  {
+    id: 'dubai-city-full-sharing',
+    slug: 'dubai-full-day-city-tour-sharing',
+    category: 'city',
+    tier: '30',
+    title: 'Dubai Full-Day City Tour (Sharing)',
+    tagline: 'A full day around old and new Dubai with hotel pickup, priced per person.',
+    price: PRICES.dubaiCityFullShared,
+    originalPrice: PRICES.dubaiCityFullShared,
+    priceUnit: 'person',
+    duration: '8–9 Hours',
+    location: 'Old & New Dubai',
+    pickupInfo: 'Hotel pickup & drop-off · time on WhatsApp',
+    priceNote: 'Price per person, sharing with other guests. We confirm the day\'s stops on WhatsApp.',
+    rating: 0,
+    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
+    badge: 'SHARING',
+    image: '/images/dubai-city-tour-poster-v2.webp',
+    poster: '/images/dubai-city-tour-poster-v2.webp',
+    detailPath: '/tours/dubai-full-day-city-tour-sharing',
+    includes: [
+      'Hotel pickup & drop-off',
+      'Shared vehicle with professional driver',
+      'Burj Khalifa, Dubai Marina & Burj Al Arab photo stops',
+      'The Palm Jumeirah & Atlantis The Palm photo stops',
+      'Museum of the Future & Dubai Frame photo stops',
+      'Al Fahidi Historical District, Gold Souk & Spice Souk',
+      'More time at each stop than the half-day tour',
+    ],
+    excludes: ['Attraction entry tickets (e.g. Burj Khalifa, Dubai Frame, Museum of the Future)', 'Meals'],
+    whatsAppText: wa('Dubai Full-Day City Tour (Sharing)', PRICES.dubaiCityFullShared, 'person'),
+  },
+  {
+    id: 'dubai-city-full-private',
+    slug: 'private-dubai-full-day-tour',
+    category: 'city',
+    tier: '31',
+    title: 'Private Dubai Full-Day Tour',
+    tagline: 'Your own car and driver for a full day in Dubai, for up to 6 people.',
+    price: PRICES.dubaiCityFullPrivate,
+    originalPrice: PRICES.dubaiCityFullPrivate,
+    priceUnit: 'vehicle',
+    duration: 'Full Day',
+    location: 'Old & New Dubai',
+    pickupInfo: 'Hotel pickup & drop-off · time on WhatsApp',
+    priceNote: 'One price for the whole car (up to 6 guests), not per person.',
+    rating: 0,
+    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
+    badge: 'PRIVATE CAR',
+    image: '/images/dubai-city-tour-poster-v2.webp',
+    poster: '/images/dubai-city-tour-poster-v2.webp',
+    detailPath: '/tours/private-dubai-full-day-tour',
+    includes: [
+      'Private car with professional driver (up to 6 people)',
+      'Hotel pickup & drop-off in Dubai, Sharjah or Ajman',
+      'Burj Khalifa, Dubai Marina & Burj Al Arab photo stops',
+      'The Palm Jumeirah & Atlantis The Palm photo stops',
+      'Museum of the Future & Dubai Frame photo stops',
+      'Al Fahidi Historical District, Gold Souk & Spice Souk',
+      'Flexible itinerary: tell us what you want to see',
+    ],
+    excludes: ['Attraction entry tickets (e.g. Burj Khalifa, Dubai Frame, Museum of the Future)', 'Meals'],
+    whatsAppText: wa('Private Dubai Full-Day Tour', PRICES.dubaiCityFullPrivate, 'vehicle'),
+  },
+  {
     id: 'abu-dhabi-city-tour',
     slug: 'abu-dhabi-city-tour',
     category: 'city',
     tier: '12',
-    title: 'Abu Dhabi City Tour (Private Car)',
+    title: 'Private Abu Dhabi Full Day Premium',
     tagline: 'Private car with driver for up to 6: Sheikh Zayed Grand Mosque, Qasr Al Watan, Emirates Palace, Etihad Towers, Corniche, Heritage Village and Louvre Abu Dhabi.',
     price: PRICES.abuDhabiCityTour,
-    originalPrice: PRICES.abuDhabiCityTour,
+    originalPrice: WAS['abu-dhabi-city-tour'],
     priceUnit: 'vehicle',
     duration: 'Full Day',
     location: 'Abu Dhabi',
@@ -947,6 +1108,97 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     whatsAppText: wa('Private Abu Dhabi City Tour', PRICES.abuDhabiCityTour, 'vehicle'),
   },
   {
+    id: 'abu-dhabi-sharing',
+    slug: 'abu-dhabi-city-tour-sharing',
+    category: 'city',
+    tier: '32',
+    title: 'Abu Dhabi City Tour (Sharing)',
+    tagline: 'Shared Abu Dhabi tour from Dubai with hotel pickup, priced per person.',
+    price: PRICES.abuDhabiShared,
+    originalPrice: PRICES.abuDhabiShared,
+    priceUnit: 'person',
+    duration: 'Time on WhatsApp',
+    location: 'Abu Dhabi',
+    pickupInfo: 'Hotel pickup & drop-off · time on WhatsApp',
+    priceNote: 'Price per person, sharing with other guests. We confirm the day\'s stops on WhatsApp.',
+    rating: 0,
+    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
+    badge: 'SHARING',
+    image: '/images/abu-dhabi-city-tour-poster-v2.webp',
+    poster: '/images/abu-dhabi-city-tour-poster-v2.webp',
+    detailPath: '/tours/abu-dhabi-city-tour-sharing',
+    includes: [
+      'Pickup & drop-off from Dubai',
+      'Shared vehicle with professional driver',
+      'Sheikh Zayed Grand Mosque',
+      'Emirates Palace & Etihad Towers photo stops',
+      'Abu Dhabi Corniche drive',
+    ],
+    excludes: ['Attraction entry tickets (e.g. Qasr Al Watan, Louvre Abu Dhabi)', 'Meals', 'Modest dress is required at the mosque'],
+    whatsAppText: wa('Abu Dhabi City Tour (Sharing)', PRICES.abuDhabiShared, 'person'),
+  },
+  {
+    id: 'abu-dhabi-full-sharing',
+    slug: 'abu-dhabi-full-day-tour-sharing',
+    category: 'city',
+    tier: '33',
+    title: 'Abu Dhabi Full-Day Tour (Sharing)',
+    tagline: 'A full day in Abu Dhabi from Dubai with hotel pickup, priced per person.',
+    price: PRICES.abuDhabiFullShared,
+    originalPrice: PRICES.abuDhabiFullShared,
+    priceUnit: 'person',
+    duration: 'Full Day',
+    location: 'Abu Dhabi',
+    pickupInfo: 'Hotel pickup & drop-off · time on WhatsApp',
+    priceNote: 'Price per person, sharing with other guests. We confirm the day\'s stops on WhatsApp.',
+    rating: 0,
+    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
+    badge: 'SHARING',
+    image: '/images/abu-dhabi-city-tour-poster-v2.webp',
+    poster: '/images/abu-dhabi-city-tour-poster-v2.webp',
+    detailPath: '/tours/abu-dhabi-full-day-tour-sharing',
+    includes: [
+      'Pickup & drop-off from Dubai',
+      'Shared vehicle with professional driver',
+      'Sheikh Zayed Grand Mosque',
+      'Emirates Palace & Etihad Towers photo stops',
+      'Abu Dhabi Corniche drive',
+      'Heritage Village & Louvre Abu Dhabi photo stops',
+    ],
+    excludes: ['Attraction entry tickets (e.g. Qasr Al Watan, Louvre Abu Dhabi)', 'Meals', 'Modest dress is required at the mosque'],
+    whatsAppText: wa('Abu Dhabi Full-Day Tour (Sharing)', PRICES.abuDhabiFullShared, 'person'),
+  },
+  {
+    id: 'abu-dhabi-private',
+    slug: 'private-abu-dhabi-tour',
+    category: 'city',
+    tier: '34',
+    title: 'Private Abu Dhabi Tour',
+    tagline: 'Your own car and driver from Dubai to Abu Dhabi and back, for up to 6 people.',
+    price: PRICES.abuDhabiPrivate,
+    originalPrice: PRICES.abuDhabiPrivate,
+    priceUnit: 'vehicle',
+    duration: 'Time on WhatsApp',
+    location: 'Abu Dhabi',
+    pickupInfo: 'Hotel pickup & drop-off · time on WhatsApp',
+    priceNote: 'One price for the whole car (up to 6 guests), not per person.',
+    rating: 0,
+    reviewsCount: 0, // new product — no reviews yet; ratings stay hidden until real ones exist
+    badge: 'PRIVATE CAR',
+    image: '/images/abu-dhabi-city-tour-poster-v2.webp',
+    poster: '/images/abu-dhabi-city-tour-poster-v2.webp',
+    detailPath: '/tours/private-abu-dhabi-tour',
+    includes: [
+      'Private car with professional driver (up to 6 people)',
+      'Pickup & drop-off in Dubai, Sharjah or Ajman',
+      'Sheikh Zayed Grand Mosque',
+      'Emirates Palace & Etihad Towers photo stops',
+      'Abu Dhabi Corniche drive',
+    ],
+    excludes: ['Attraction entry tickets (e.g. Qasr Al Watan, Louvre Abu Dhabi)', 'Meals', 'Modest dress is required at the mosque'],
+    whatsAppText: wa('Private Abu Dhabi Tour', PRICES.abuDhabiPrivate, 'vehicle'),
+  },
+  {
     id: 'grand-mosque-tour',
     slug: 'sheikh-zayed-grand-mosque-tour',
     category: 'city',
@@ -954,7 +1206,7 @@ export const SAFARI_PACKAGES: SafariPackage[] = [
     title: 'Sheikh Zayed Grand Mosque Tour (Private Car)',
     tagline: 'Private car with driver for up to 6: return trip from Dubai to the Sheikh Zayed Grand Mosque in Abu Dhabi, with time inside and photo stops.',
     price: PRICES.grandMosqueTour,
-    originalPrice: PRICES.grandMosqueTour,
+    originalPrice: WAS['grand-mosque-tour'],
     priceUnit: 'vehicle',
     duration: 'Half Day',
     location: 'Abu Dhabi',

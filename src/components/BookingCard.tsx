@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Check, ChevronRight, MessageCircle, Minus, Plus } from 'lucide-react';
-import { FREE_PICKUP_AREAS, aed, getWhatsAppLink, UNIT_LABEL, type SafariPackage } from '../data/safariPackages';
+import { FREE_PICKUP_AREAS, aed, getWhatsAppLink, UNIT_LABEL, WAS, type SafariPackage } from '../data/safariPackages';
 import { trackQuickBook } from '../utils/analytics';
 
 const dubaiDay = (offsetDays: number) => {
@@ -129,6 +129,7 @@ export default function BookingCard({
                 <span className="block text-[11px] font-semibold text-[#56657A] mt-0.5">{optionSubline(p)}</span>
               </span>
               <span className="text-right shrink-0">
+                {WAS[p.id] && <span className="block text-[11px] font-bold text-[#56657A] line-through leading-none">{aed(WAS[p.id])}</span>}
                 <span className="text-lg font-black text-[#0F172A]">{aed(p.price)}</span>
                 <span className="block text-[10px] font-bold text-[#56657A] -mt-0.5">{p.priceUnit === 'vehicle' ? '/car' : UNIT_LABEL[p.priceUnit].replace('/ ', '/')}</span>
               </span>
